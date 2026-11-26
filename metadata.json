@@ -1,0 +1,6 @@
+{
+  "name": "SunDry",
+  "description": "Smart retractable clothesline monitor with live rain and daylight sensors, automatic weather protection, rain history, and 24-hour drying forecast.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,85 @@
+{
+  "rules": {
+    "smart_clothesline": {
+      ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+
+      "control": {
+        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+
+        "mode": {
+          ".write": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1') && newData.exists() && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now",
+          ".validate": "newData.isString() && (newData.val() === 'AUTO' || newData.val() === 'MANUAL')"
+        },
+
+        "command": {
+          ".write": "auth != null && newData.exists() && (((auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1') && (newData.val() === 'OPEN' || newData.val() === 'CLOSE') && root.child('smart_clothesline/control/mode').val() === 'MANUAL' && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now) || (auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.val() === 'NONE'))",
+          ".validate": "newData.isString() && (newData.val() === 'OPEN' || newData.val() === 'CLOSE' || newData.val() === 'NONE')"
+        },
+
+        "$other": {
+          ".validate": false
+        }
+      },
+
+      "sensor": {
+        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['value', 'rainDetected', 'isDaylight'])",
+
+        "value": {
+          ".validate": "newData.exists() && newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095"
+        },
+        "rainDetected": {
+          ".validate": "newData.exists() && newData.isBoolean()"
+        },
+        "isDaylight": {
+          ".validate": "newData.exists() && newData.isBoolean()"
+        },
+
+        "$other": {
+          ".validate": false
+        }
+      },
+
+      "servo": {
+        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['position', 'status'])",
+
+        "position": {
+          ".validate": "newData.exists() && newData.isNumber() && newData.val() >= 95 && newData.val() <= 180"
+        },
+        "status": {
+          ".validate": "newData.exists() && newData.isString() && (newData.val() === 'OPEN' || newData.val() === 'PROTECTED' || newData.val() === 'OPENING' || newData.val() === 'CLOSING')"
+        },
+
+        "$other": {
+          ".validate": false
+        }
+      },
+
+      "device": {
+        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['firmwareVersion', 'lastSeen'])",
+
+        "firmwareVersion": {
+          ".validate": "newData.exists() && newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+        },
+        "lastSeen": {
+          ".validate": "newData.exists() && newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+
+        "$other": {
+          ".validate": false
+        }
+      },
+
+      "$other": {
+        ".validate": false
+      }
+    },
+
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

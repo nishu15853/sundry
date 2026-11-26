@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SunDry — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c517fec3e299a8f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#245C46',
+        'sunlight-yellow': '#F4C95D',
+        'soft-off-white': '#F7F8F3',
+        'primary': '#245C46',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F1EC',
+        'on-primary-container': '#16503B',
+        'secondary': '#775A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4C95D',
+        'on-secondary-container': '#251A00',
+        'rain': '#306481',
+        'on-rain': '#FFFFFF',
+        'rain-container': '#E4F3FF',
+        'on-rain-container': '#001E2D',
+        'night': '#4A58A9',
+        'on-night': '#FFFFFF',
+        'night-container': '#F0EFFF',
+        'on-night-container': '#101742',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DFF4EA',
+        'on-success-container': '#0B3B27',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D1',
+        'on-warning-container': '#3D2500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F7F8F3',
+        'on-background': '#181D18',
+        'surface': '#F7F8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4EC',
+        'surface-container': '#EBEFE6',
+        'surface-container-high': '#E4E9DF',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#434842',
+        'outline': '#707973',
+        'outline-variant': '#D5DDD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Left Sidebar (identical shell) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-screen p-lg justify-between">
+      <div class="flex flex-col gap-xl">
+        <a href="../overview/Overview.html" class="flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md p-xs">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="40" height="40" rx="12" fill="#E6F1EC"></rect>
+            <circle cx="27" cy="13" r="5" fill="#F4C95D"></circle>
+            <path d="M27 5V6.5M27 19.5V21M35 13H33.5M20.5 13H19M32.65 7.35L31.59 8.41M22.41 17.59L21.35 18.65M32.65 18.65L31.59 17.59M22.41 8.41L21.35 7.35" stroke="#F4C95D" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M8 26C14 28.5 26 28.5 32 26" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M9 21V31M31 21V31" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+            <rect x="14" y="27.2" width="5" height="6" rx="1.2" fill="#245C46"></rect>
+            <rect x="21" y="27.2" width="5" height="5" rx="1.2" fill="#7EB79C"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">SunDry</span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Smarter drying. Worry less.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../overview/Overview.html" class="flex items-center gap-md px-md py-md rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../history/History.html" class="flex items-center gap-md px-md py-md rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../settings/Settings.html" aria-current="page" class="flex items-center gap-md px-md py-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Patio Clothesline</span>
+        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Firmware v2.4.1</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-md py-lg lg:px-xl lg:py-xl pb-24 lg:pb-xl">
+      <div class="max-w-3xl mx-auto flex flex-col gap-lg">
+
+        <!-- Mobile Top Brand Bar -->
+        <div class="flex lg:hidden items-center justify-between gap-md">
+          <a href="../overview/Overview.html" class="flex items-center gap-sm">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#E6F1EC"></rect>
+              <circle cx="27" cy="13" r="5" fill="#F4C95D"></circle>
+              <path d="M8 26C14 28.5 26 28.5 32 26" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M9 21V31M31 21V31" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+              <rect x="14" y="27.2" width="5" height="6" rx="1.2" fill="#245C46"></rect>
+            </svg>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">SunDry</span>
+          </a>
+        </div>
+
+        <!-- Header -->
+        <header class="flex flex-col gap-xs">
+          <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Settings</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Customize how SunDry protects your clothes and keeps you informed.</p>
+        </header>
+
+        <!-- Automation & Protection -->
+        <section aria-label="Automation and protection" class="flex flex-col gap-md">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Automation &amp; Protection</h2>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <!-- Toggle 1 -->
+            <div class="flex items-center justify-between gap-lg pb-md border-b border-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Automatic rain protection</span>
+                <span class="font-body text-body-md text-on-surface-variant" id="desc-rain-auto" data-design-text-token="body-md">Retract the clothesline immediately when rain is detected.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-describedby="desc-rain-auto" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-xs transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <!-- Toggle 2 -->
+            <div class="flex items-center justify-between gap-lg pb-md border-b border-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Protect clothes at night</span>
+                <span class="font-body text-body-md text-on-surface-variant" id="desc-night-auto" data-design-text-token="body-md">Retract the clothesline automatically when it gets dark outside.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-describedby="desc-night-auto" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-xs transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <!-- Daylight Sensitivity -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Daylight sensitivity</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Choose how early SunDry retracts at dusk.</span>
+              </div>
+              <div role="tablist" aria-label="Daylight sensitivity" class="inline-flex items-center gap-xs p-xs rounded-md bg-surface-container border border-outline-variant self-start sm:self-auto">
+                <button type="button" role="tab" aria-selected="false" onclick="selectSensitivity(this)" class="px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">Low</button>
+                <button type="button" role="tab" aria-selected="true" onclick="selectSensitivity(this)" class="px-md py-xs rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-md">Balanced</button>
+                <button type="button" role="tab" aria-selected="false" onclick="selectSensitivity(this)" class="px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">High</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section aria-label="Notifications" class="flex flex-col gap-md">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Notifications</h2>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-lg pb-md border-b border-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rain alerts</span>
+                <span class="font-body text-body-md text-on-surface-variant" id="desc-rain-notif" data-design-text-token="body-md">Receive an alert whenever rain is detected outside.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-describedby="desc-rain-notif" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-xs transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Protection confirmation</span>
+                <span class="font-body text-body-md text-on-surface-variant" id="desc-protect-notif" data-design-text-token="body-md">Notify when clothes have been moved under the protective shelter.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-describedby="desc-protect-notif" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-outline-variant p-xs transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Location -->
+        <section aria-label="Weather location" class="flex flex-col gap-md">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Weather Location</h2>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <!-- Saved Location & Use Current Location -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pb-md border-b border-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Saved weather location</span>
+                <span id="saved-location-text" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Portland, OR</span>
+                <span id="location-permission-hint" class="hidden font-body text-body-md text-warning" data-design-text-token="body-md">Location access was denied. Please search and select a city manually below.</span>
+              </div>
+              <button type="button" onclick="useCurrentLocation()" class="inline-flex items-center justify-center gap-sm px-md py-sm min-h-[44px] self-start sm:self-auto rounded-md bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-lg">Use current location</span>
+              </button>
+            </div>
+
+            <!-- Search and Select City -->
+            <div class="flex flex-col gap-sm pb-md border-b border-outline-variant">
+              <label for="city-search-input" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Search and select city</label>
+              <div class="flex flex-col sm:flex-row gap-sm">
+                <input id="city-search-input" type="text" placeholder="Enter city name (e.g. Seattle, London)" oninput="filterCities(this.value)" class="flex-1 rounded-md border-outline-variant bg-surface text-on-surface font-body text-body-md px-md py-sm min-h-[44px]">
+              </div>
+              <div id="city-results" class="flex flex-wrap gap-sm pt-xs">
+                <button type="button" onclick="selectCity(&#39;Portland, OR&#39;)" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md">Portland, OR</button>
+                <button type="button" onclick="selectCity(&#39;Seattle, WA&#39;)" class="px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container">Seattle, WA</button>
+                <button type="button" onclick="selectCity(&#39;San Francisco, CA&#39;)" class="px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container">San Francisco, CA</button>
+                <button type="button" onclick="selectCity(&#39;London, UK&#39;)" class="px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container">London, UK</button>
+                <button type="button" onclick="selectCity(&#39;Melbourne, AU&#39;)" class="px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container">Melbourne, AU</button>
+              </div>
+            </div>
+
+            <!-- Temperature Unit Preference -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Temperature unit</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Choose Celsius or Fahrenheit for weather forecasts.</span>
+              </div>
+              <div role="tablist" aria-label="Temperature unit" class="inline-flex items-center gap-xs p-xs rounded-md bg-surface-container border border-outline-variant self-start sm:self-auto">
+                <button type="button" role="tab" id="unit-c-btn" aria-selected="false" onclick="setTempUnit(&#39;C&#39;)" class="px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md">Celsius (°C)</button>
+                <button type="button" role="tab" id="unit-f-btn" aria-selected="true" onclick="setTempUnit(&#39;F&#39;)" class="px-md py-xs rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-md">Fahrenheit (°F)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Device & Connection -->
+        <section aria-label="Device and connection" class="flex flex-col gap-md">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Device &amp; Connection</h2>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Device name</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Patio SunDry</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Wi-Fi network</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Connected · MapleHome</span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+              <span id="test-conn-status" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">All sensors responding normally.</span>
+              <button type="button" onclick="testConnection()" class="inline-flex items-center justify-center gap-sm px-md py-sm min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi_find</span>
+                <span data-design-text-token="label-lg">Test connection</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Persistent Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-md py-sm">
+      <div class="grid grid-cols-3 gap-xs max-w-md mx-auto">
+        <a href="../overview/Overview.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+        </a>
+        <a href="../history/History.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">History</span>
+        </a>
+        <a href="../settings/Settings.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const thumb = btn.querySelector('span');
+      if (next) {
+        btn.className = 'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-xs transition-colors duration-state-change ease-state-change';
+        thumb.className = 'pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change';
+      } else {
+        btn.className = 'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-outline-variant p-xs transition-colors duration-state-change ease-state-change';
+        thumb.className = 'pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change';
+      }
+    }
+
+    function selectSensitivity(btn) {
+      const siblings = btn.parentElement.querySelectorAll('button');
+      siblings.forEach(s => {
+        s.setAttribute('aria-selected', 'false');
+        s.className = 'px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'px-md py-xs rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-md';
+    }
+
+    const cities = ['Portland, OR', 'Seattle, WA', 'San Francisco, CA', 'London, UK', 'Melbourne, AU'];
+    let savedCity = 'Portland, OR';
+    let tempUnit = 'F';
+
+    try {
+      savedCity = localStorage.getItem('sundry_location') || savedCity;
+      tempUnit = localStorage.getItem('sundry_unit') || tempUnit;
+    } catch (e) {}
+
+    function renderLocationSettings() {
+      document.getElementById('saved-location-text').textContent = savedCity;
+      filterCities(document.getElementById('city-search-input').value);
+      setTempUnit(tempUnit, false);
+    }
+
+    function selectCity(city) {
+      savedCity = city;
+      document.getElementById('saved-location-text').textContent = city;
+      document.getElementById('location-permission-hint').classList.add('hidden');
+      try { localStorage.setItem('sundry_location', city); } catch (e) {}
+      filterCities(document.getElementById('city-search-input').value);
+    }
+
+    function filterCities(query) {
+      const q = (query || '').trim().toLowerCase();
+      const filtered = q ? cities.filter(c => c.toLowerCase().includes(q)) : cities;
+      const container = document.getElementById('city-results');
+      if (filtered.length === 0 && q) {
+        container.innerHTML = `<button type="button" onclick="selectCity('${query.replace(/'/g, '')}')" class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Use "${query}"</button>`;
+        return;
+      }
+      container.innerHTML = filtered.map(c => {
+        const active = c === savedCity;
+        const cls = active
+          ? 'px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md'
+          : 'px-md py-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container';
+        return `<button type="button" onclick="selectCity('${c}')" class="${cls}">${c}</button>`;
+      }).join('');
+    }
+
+    function useCurrentLocation() {
+      const hint = document.getElementById('location-permission-hint');
+      if (!navigator.geolocation) {
+        hint.classList.remove('hidden');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          hint.classList.add('hidden');
+          selectCity('Portland, OR');
+        },
+        () => {
+          hint.classList.remove('hidden');
+        },
+        { timeout: 3000 }
+      );
+    }
+
+    function setTempUnit(unit, persist = true) {
+      tempUnit = unit;
+      if (persist) {
+        try { localStorage.setItem('sundry_unit', unit); } catch (e) {}
+      }
+      const cBtn = document.getElementById('unit-c-btn');
+      const fBtn = document.getElementById('unit-f-btn');
+      if (unit === 'C') {
+        cBtn.setAttribute('aria-selected', 'true');
+        cBtn.className = 'px-md py-xs rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-md';
+        fBtn.setAttribute('aria-selected', 'false');
+        fBtn.className = 'px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md';
+      } else {
+        fBtn.setAttribute('aria-selected', 'true');
+        fBtn.className = 'px-md py-xs rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-md';
+        cBtn.setAttribute('aria-selected', 'false');
+        cBtn.className = 'px-md py-xs rounded-DEFAULT text-on-surface-variant font-label text-label-md';
+      }
+    }
+
+    function testConnection() {
+      const el = document.getElementById('test-conn-status');
+      el.textContent = 'Checking Patio SunDry...';
+      setTimeout(() => {
+        el.textContent = 'Connection verified — rain and daylight sensors responding.';
+      }, 500);
+    }
+
+    renderLocationSettings();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1060 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SunDry — Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c517fec3e299a8f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#245C46',
+        'sunlight-yellow': '#F4C95D',
+        'soft-off-white': '#F7F8F3',
+        'primary': '#245C46',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F1EC',
+        'on-primary-container': '#16503B',
+        'secondary': '#775A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4C95D',
+        'on-secondary-container': '#251A00',
+        'rain': '#306481',
+        'on-rain': '#FFFFFF',
+        'rain-container': '#E4F3FF',
+        'on-rain-container': '#001E2D',
+        'night': '#4A58A9',
+        'on-night': '#FFFFFF',
+        'night-container': '#F0EFFF',
+        'on-night-container': '#101742',
+        'success': '#1E6B4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DFF4EA',
+        'on-success-container': '#0B3B27',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D1',
+        'on-warning-container': '#3D2500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F7F8F3',
+        'on-background': '#181D18',
+        'surface': '#F7F8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4EC',
+        'surface-container': '#EBEFE6',
+        'surface-container-high': '#E4E9DF',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#434842',
+        'outline': '#707973',
+        'outline-variant': '#D5DDD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-screen p-lg justify-between">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark -->
+        <a href="../overview/Overview.html" class="flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md p-xs">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="40" height="40" rx="12" fill="#E6F1EC"></rect>
+            <circle cx="27" cy="13" r="5" fill="#F4C95D"></circle>
+            <path d="M27 5V6.5M27 19.5V21M35 13H33.5M20.5 13H19M32.65 7.35L31.59 8.41M22.41 17.59L21.35 18.65M32.65 18.65L31.59 17.59M22.41 8.41L21.35 7.35" stroke="#F4C95D" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M8 26C14 28.5 26 28.5 32 26" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M9 21V31M31 21V31" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+            <rect x="14" y="27.2" width="5" height="6" rx="1.2" fill="#245C46"></rect>
+            <rect x="21" y="27.2" width="5" height="5" rx="1.2" fill="#7EB79C"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">SunDry</span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Smarter drying. Worry less.</span>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../overview/Overview.html" aria-current="page" class="flex items-center gap-md px-md py-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../history/History.html" class="flex items-center gap-md px-md py-md rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-md px-md py-md rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Device Summary Footer -->
+      <div class="p-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Patio Clothesline</span>
+        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Firmware v2.4.1</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-md py-lg lg:px-xl lg:py-xl pb-24 lg:pb-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-lg">
+
+        <!-- Mobile Top Brand Bar -->
+        <div class="flex lg:hidden items-center justify-between gap-md">
+          <a href="../overview/Overview.html" class="flex items-center gap-sm">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#E6F1EC"></rect>
+              <circle cx="27" cy="13" r="5" fill="#F4C95D"></circle>
+              <path d="M8 26C14 28.5 26 28.5 32 26" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M9 21V31M31 21V31" stroke="#245C46" stroke-width="2" stroke-linecap="round"></path>
+              <rect x="14" y="27.2" width="5" height="6" rx="1.2" fill="#245C46"></rect>
+            </svg>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">SunDry</span>
+          </a>
+        </div>
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Good morning, Maya</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Your patio clothesline is synced and watching the sky.</p>
+          </div>
+          <!-- Connection Status Pill -->
+          <div id="connection-pill" class="inline-flex items-center gap-sm self-start sm:self-auto px-md py-sm rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span id="connection-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">wifi</span>
+            <span id="connection-label" class="font-label text-label-md" data-design-text-token="label-md">Connected</span>
+          </div>
+        </header>
+
+        <!-- Stale / Disconnected Banner (hidden when connected) -->
+        <div id="connection-warning-banner" role="status" class="hidden items-center justify-between gap-md p-md rounded-lg bg-warning-container border border-warning text-on-warning-container">
+          <div class="flex items-center gap-md">
+            <span id="connection-warning-icon" class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">cloud_off</span>
+            <div class="flex flex-col gap-xs">
+              <span id="connection-warning-title" class="font-label text-label-lg" data-design-text-token="label-lg">Connection unavailable</span>
+              <span id="connection-warning-desc" class="font-body text-body-md" data-design-text-token="body-md">Live sensor readings are unavailable. Showing last known clothesline state from 18 min ago.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rain Alert (shown exclusively when rain is detected) -->
+        <div id="rain-alert-banner" role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="hidden items-center justify-between gap-md p-md rounded-lg bg-rain-container border border-rain text-on-rain-container">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-rain text-[24px] shrink-0" aria-hidden="true">rainy</span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md uppercase tracking-wider text-rain" data-design-text-token="label-md">RAIN ALERT</span>
+              <span class="font-body text-body-md text-on-rain-container" data-design-text-token="body-md">It&#39;s raining outside.</span>
+            </div>
+          </div>
+          <span class="font-label text-label-md px-sm py-xs rounded-full bg-surface-container-lowest text-rain border border-rain" data-design-text-token="label-md">Active</span>
+        </div>
+
+        <!-- Primary Clothesline Status Hero Card -->
+        <section aria-label="Clothesline status" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="md:col-span-7 bg-surface-container-low relative min-h-[220px] md:min-h-[280px]">
+            <img id="hero-illustration" src="https://lh3.googleusercontent.com/aida/ALJJyrC1J1U0RvuYHQ1eqSPGw_FQFdA5jNI3261YtZCWb7ldhlaOB56aqwc6D9Jd2jafF1WbEdM4at_c86TCMohqfaO2rmmew08c6j11ORkJBrp8kPvG9IVoTRicBWu81O4WnK3Mwxl0eTpBluni8ymYGWht6jhNqrqU9DTGTYkxR3d4Yh9fT7EJvxocVgAFDg3hjTEBt5e-H2QOFubvP7EUSC2L-jXutiAw4RUmqxVp427pJ626tUgd4De0kP8" alt="Retractable clothesline extended in warm sunlight" class="w-full h-full object-cover" data-stitch-original-src="2fc5505343d971f4===../../images/clothesline_open.jpg">
+          </div>
+          <div class="md:col-span-5 p-lg lg:p-xl flex flex-col justify-center gap-md">
+            <div class="flex items-center gap-sm">
+              <span id="status-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span>Line status</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <h2 id="clothesline-status-title" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Open</h2>
+              <p id="clothesline-status-desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Extended outdoors in full sunlight. Automatic mode will retract the line if rain or darkness is detected.</p>
+            </div>
+            <div class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Operating mode</span>
+              <span id="hero-mode-label" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Automatic</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Environmental Conditions & Drying Suitability -->
+        <section aria-label="Environmental conditions" class="flex flex-col gap-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Rain Detection Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <div id="rain-icon-box" class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span id="rain-sensor-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">wb_sunny</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Rain Detection</span>
+                  <span id="rain-sensor-status" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">No rain</span>
+                </div>
+              </div>
+              <span id="rain-sensor-freshness" class="font-label text-label-md px-sm py-xs rounded-full bg-surface-container-low text-on-surface-variant" data-design-text-token="label-md">Live</span>
+            </article>
+
+            <!-- Daylight Detection Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <div id="daylight-icon-box" class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span id="daylight-sensor-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">light_mode</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Daylight Detection</span>
+                  <span id="daylight-sensor-status" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Bright outside</span>
+                </div>
+              </div>
+              <span id="daylight-sensor-freshness" class="font-label text-label-md px-sm py-xs rounded-full bg-surface-container-low text-on-surface-variant" data-design-text-token="label-md">Live</span>
+            </article>
+          </div>
+
+          <!-- Drying Suitability Recommendation -->
+          <div id="suitability-card" class="p-md lg:p-lg rounded-lg bg-primary-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="suitability-icon" class="material-symbols-outlined text-on-primary-container text-[24px] shrink-0" aria-hidden="true">dry_cleaning</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">Drying suitability</span>
+                <span id="suitability-text" class="font-headline text-title-lg text-on-primary-container" data-design-text-token="title-lg">Perfect conditions for drying.</span>
+              </div>
+            </div>
+            <span class="hidden sm:inline-block font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Based on outdoor sensors</span>
+          </div>
+        </section>
+
+        <!-- Clothesline Controls -->
+        <section aria-label="Clothesline controls" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Clothesline Controls</h2>
+              <p id="mode-explanation" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Automatic mode manages the clothesline using both rain and daylight sensors.</p>
+            </div>
+
+            <!-- Segmented Control: Automatic / Manual -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="shrink-0">
+              <div role="tablist" aria-label="Operating mode" class="inline-flex items-center gap-xs p-xs rounded-md bg-surface-container border border-outline-variant">
+                <button role="tab" id="mode-auto-btn" aria-selected="true" tabindex="0" type="button" onclick="setMode(&#39;automatic&#39;)" class="px-md py-sm min-h-[40px] rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Automatic</span>
+                </button>
+                <button role="tab" id="mode-manual-btn" aria-selected="false" tabindex="-1" type="button" onclick="setMode(&#39;manual&#39;)" class="px-md py-sm min-h-[40px] rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Manual</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col gap-md pt-md border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-md">
+              <button id="btn-open-line" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" disabled onclick="handleManualAction(&#39;open&#39;)" class="inline-flex items-center justify-center gap-sm px-lg py-md min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+                <span data-design-text-token="label-lg">Open clothesline</span>
+              </button>
+
+              <button id="btn-protect-line" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" disabled onclick="handleManualAction(&#39;protect&#39;)" class="inline-flex items-center justify-center gap-sm px-lg py-md min-h-[44px] rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">umbrella</span>
+                <span data-design-text-token="label-lg">Protect clothes</span>
+              </button>
+            </div>
+
+            <p id="manual-disabled-hint" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Manual controls are disabled while Automatic mode is active. Switch to Manual mode to override sensor operation.
+            </p>
+
+            <!-- Command Feedback (Loading / Success / Failure) -->
+            <div id="command-feedback" role="status" class="hidden items-center gap-sm px-md py-sm rounded-md bg-surface-container-low border border-outline-variant">
+              <span id="command-feedback-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+              <span id="command-feedback-text" class="font-body text-body-md" data-design-text-token="body-md">Sending command...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Smart Drying Assistant & Best Drying Window -->
+        <section aria-label="Smart Drying Assistant" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-lg">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <div id="assistant-icon-box" class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span id="assistant-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">wb_sunny</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Smart Drying Assistant</span>
+                  <span id="assistant-badge" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Excellent for Drying</span>
+                </div>
+                <p id="assistant-message" class="font-headline text-title-lg text-on-surface text-pretty" data-design-text-token="title-lg">It&#39;s a great day to dry your clothes.</p>
+                <p id="assistant-subtext" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Combining live patio sensors with upcoming weather conditions. Recommendations only — your clothesline mode stays under your control.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Best Drying Window & 24-Hour Timeline -->
+          <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Next recommended drying window</span>
+                <span id="best-window-text" class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12:00 PM – 4:00 PM · Est. 4 hrs</span>
+              </div>
+              <span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Drying times vary by fabric; complete drying is not guaranteed.</span>
+            </div>
+
+            <!-- 24-Hour Visual Timeline Bar -->
+            <div class="flex flex-col gap-xs">
+              <div id="timeline-24h-bar" class="grid grid-cols-24 gap-xs h-3 rounded-full overflow-hidden bg-surface-container" style="grid-template-columns: repeat(24, minmax(0, 1fr));" aria-label="24-hour drying suitability timeline">
+                <!-- Populated by script -->
+              </div>
+              <div class="flex items-center justify-between font-label text-label-md text-on-surface-variant tabular-nums">
+                <span>12 PM</span>
+                <span>4 PM</span>
+                <span>8 PM</span>
+                <span>12 AM</span>
+                <span>4 AM</span>
+                <span>8 AM</span>
+              </div>
+            </div>
+
+            <!-- Timeline Legend -->
+            <div class="flex flex-wrap items-center gap-md pt-xs border-t border-outline-variant">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Favourable</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-sm bg-secondary-container inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Uncertain</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-sm bg-rain inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Likely rain</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-sm bg-night inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Nighttime</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Forecast & 24-Hour Hourly Forecast -->
+        <section aria-label="Weather forecast" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-lg">
+          <!-- Forecast Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Weather Forecast</h2>
+                <span class="px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sample forecast (Mock API)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm font-body text-body-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span id="forecast-location" data-design-text-token="body-md">Portland, OR</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span id="forecast-updated" class="tabular-nums" data-design-text-token="body-md">Updated 12:10 PM</span>
+              </div>
+            </div>
+
+            <button id="btn-refresh-weather" type="button" onclick="refreshForecast()" class="inline-flex items-center justify-center gap-sm px-md py-sm min-h-[44px] self-start sm:self-auto rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span id="refresh-weather-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Refresh weather</span>
+            </button>
+          </div>
+
+          <!-- Forecast Status Banner (Loading / Error / Offline / Stale) -->
+          <div id="forecast-status-banner" role="status" class="hidden items-center justify-between gap-md p-md rounded-md bg-warning-container border border-warning text-on-warning-container">
+            <div class="flex items-center gap-md">
+              <span id="forecast-status-icon" class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+              <span id="forecast-status-text" class="font-body text-body-md" data-design-text-token="body-md">Forecast status message</span>
+            </div>
+          </div>
+
+          <!-- Current Weather Summary -->
+          <div id="forecast-current-body" class="grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+            <div class="md:col-span-5 flex items-center gap-md">
+              <div class="w-16 h-16 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span id="forecast-current-icon" class="material-symbols-outlined text-[36px]" aria-hidden="true">partly_cloudy_day</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span id="forecast-current-temp" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">64°F</span>
+                <span id="forecast-current-cond" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Partly cloudy</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Chance of rain</span>
+                <span id="forecast-rain-chance" class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">15%</span>
+              </div>
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s range</span>
+                <span id="forecast-temp-range" class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">52° / 66°F</span>
+              </div>
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Next rain</span>
+                <span id="forecast-next-rain" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">6:00 PM (65%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24-Hour Horizontally Scrollable Forecast -->
+          <div id="forecast-hourly-wrapper" class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">24-hour forecast</span>
+            <div id="hourly-forecast-scroll" class="flex items-stretch gap-sm overflow-x-auto pb-sm" tabindex="0" aria-label="24-hour hourly forecast">
+              <!-- Populated by script -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive State Preview Bar (for testing all prompt states cleanly) -->
+        <section aria-label="Interactive state preview" class="p-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sensors:</span>
+            <button type="button" onclick="setEnvironment(false, true)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-primary-container">Bright &amp; dry</button>
+            <button type="button" onclick="setEnvironment(false, false)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-night-container">Dark &amp; dry</button>
+            <button type="button" onclick="setEnvironment(true, true)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-rain-container">Bright &amp; raining</button>
+            <button type="button" onclick="setEnvironment(true, false)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-rain-container">Dark &amp; raining</button>
+            <span class="text-outline-variant">|</span>
+            <button type="button" onclick="setConnection(&#39;connected&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Connected</button>
+            <button type="button" onclick="setConnection(&#39;connecting&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Connecting</button>
+            <button type="button" onclick="setConnection(&#39;stale&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Stale</button>
+            <button type="button" onclick="setConnection(&#39;disconnected&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Disconnected</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Forecast:</span>
+            <button type="button" onclick="setForecastScenario(&#39;excellent&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Clear day</button>
+            <button type="button" onclick="setForecastScenario(&#39;caution&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Evening rain</button>
+            <button type="button" onclick="setForecastScenario(&#39;not_recommended&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Rain soon</button>
+            <button type="button" onclick="setForecastScenario(&#39;stale&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Stale forecast</button>
+            <button type="button" onclick="setForecastScenario(&#39;offline&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Offline</button>
+            <button type="button" onclick="setForecastScenario(&#39;error&#39;)" class="px-sm py-xs rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Error</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Persistent Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-md py-sm">
+      <div class="grid grid-cols-3 gap-xs max-w-md mx-auto">
+        <a href="../overview/Overview.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-primary bg-primary-container">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+        </a>
+        <a href="../history/History.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">History</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Confirmation Warning Dialog for Manual Open During Rain -->
+    <div id="rain-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="rain-confirm-title" class="hidden fixed inset-0 z-50 items-center justify-center p-md bg-on-surface/40">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-md w-full p-lg shadow-lg flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-full bg-rain-container text-rain flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+          </div>
+          <h3 id="rain-confirm-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Open clothesline during rain?</h3>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Rain is currently detected outside. Opening the clothesline manually will expose your clothes to rain.
+        </p>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button type="button" onclick="closeRainModal()" class="px-md py-sm min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            <span data-design-text-token="label-lg">Keep protected</span>
+          </button>
+          <button type="button" onclick="confirmOpenInRain()" class="px-md py-sm min-h-[44px] rounded-md bg-rain text-on-rain font-label text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Open anyway</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="2fc5505343d971f4===../../images/clothesline_open.jpg|||93c5cfab659d4f40===../../images/clothesline_protected.jpg">
+    // Modular Mock Weather API Service (swappable for real API later)
+    const WeatherService = {
+      buildHourly(scenario) {
+        const hours = ['12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM','8 PM','9 PM','10 PM','11 PM','12 AM','1 AM','2 AM','3 AM','4 AM','5 AM','6 AM','7 AM','8 AM','9 AM','10 AM','11 AM'];
+        return hours.map((label, i) => {
+          const isNight = i >= 6 && i <= 18; // 6 PM to 6 AM
+          let pop = 10;
+          let cond = isNight ? 'Clear night' : 'Sunny';
+          let icon = isNight ? 'nights_stay' : 'wb_sunny';
+          let tempF = isNight ? 52 + (i % 3) : 64 + (i < 4 ? i : 2);
+
+          if (scenario === 'caution') {
+            if (i >= 6 && i <= 9) { pop = 65; cond = 'Rain likely'; icon = 'rainy'; }
+            else if (i >= 4 && i < 6) { pop = 30; cond = 'Partly cloudy'; icon = 'partly_cloudy_day'; }
+          } else if (scenario === 'not_recommended') {
+            if (i >= 1 && i <= 5) { pop = 80; cond = 'Rain'; icon = 'rainy'; }
+            else if (i === 0) { pop = 45; cond = 'Cloudy'; icon = 'cloud'; }
+          } else {
+            if (i === 2 || i === 3) { cond = 'Partly cloudy'; icon = 'partly_cloudy_day'; pop = 15; }
+            if (i === 5) { cond = 'Cloudy'; icon = 'cloud'; pop = 20; }
+          }
+
+          return { label, isNight, pop, cond, icon, tempF };
+        });
+      },
+      fetchForecast(location, scenario) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            if (scenario === 'error') {
+              reject(new Error('Weather service temporarily unavailable.'));
+              return;
+            }
+            if (scenario === 'offline') {
+              reject(new Error('No internet connection. Forecast unavailable offline.'));
+              return;
+            }
+            const hourly = this.buildHourly(scenario);
+            const nextRainHour = hourly.find(h => h.pop >= 50);
+            resolve({
+              location,
+              isMock: true,
+              updatedAt: scenario === 'stale' ? 'Updated 3 hours ago (Stale)' : 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+              isStale: scenario === 'stale',
+              currentTempF: 64,
+              minTempF: 52,
+              maxTempF: 66,
+              condition: scenario === 'not_recommended' ? 'Overcast' : 'Partly cloudy',
+              icon: scenario === 'not_recommended' ? 'cloud' : 'partly_cloudy_day',
+              rainChance: scenario === 'not_recommended' ? 45 : 15,
+              nextRainText: nextRainHour ? `${nextRainHour.label} (${nextRainHour.pop}%)` : 'None expected (24h)',
+              hourly
+            });
+          }, 250);
+        });
+      }
+    };
+
+    function getSavedPrefs() {
+      let location = 'Portland, OR';
+      let unit = 'F';
+      try {
+        location = localStorage.getItem('sundry_location') || location;
+        unit = localStorage.getItem('sundry_unit') || unit;
+      } catch (e) {}
+      return { location, unit };
+    }
+
+    function formatTemp(tempF, unit, withUnit = true) {
+      const val = unit === 'C' ? Math.round((tempF - 32) * 5 / 9) : Math.round(tempF);
+      return withUnit ? `${val}°${unit}` : `${val}°`;
+    }
+
+    const state = {
+      mode: 'automatic',
+      isRaining: false,
+      isBright: true,
+      connection: 'connected',
+      lineStatus: 'Open',
+      forecastScenario: 'excellent',
+      forecastStatus: 'ready', // ready | loading | stale | offline | error
+      forecastData: null
+    };
+
+    function renderForecastAndAssistant() {
+      const prefs = getSavedPrefs();
+      document.getElementById('forecast-location').textContent = prefs.location;
+
+      const statusBanner = document.getElementById('forecast-status-banner');
+      const statusIcon = document.getElementById('forecast-status-icon');
+      const statusText = document.getElementById('forecast-status-text');
+      const currentBody = document.getElementById('forecast-current-body');
+      const hourlyWrapper = document.getElementById('forecast-hourly-wrapper');
+
+      // Forecast banner states
+      if (state.forecastStatus === 'loading') {
+        statusBanner.className = 'flex items-center justify-between gap-md p-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface';
+        statusIcon.textContent = 'sync';
+        statusText.textContent = 'Refreshing sample weather forecast...';
+      } else if (state.forecastStatus === 'offline') {
+        statusBanner.className = 'flex items-center justify-between gap-md p-md rounded-md bg-warning-container border border-warning text-on-warning-container';
+        statusIcon.textContent = 'wifi_off';
+        statusText.textContent = 'Forecast offline. Using physical SunDry sensors for guidance.';
+      } else if (state.forecastStatus === 'error') {
+        statusBanner.className = 'flex items-center justify-between gap-md p-md rounded-md bg-error-container border border-error text-on-error-container';
+        statusIcon.textContent = 'error';
+        statusText.textContent = 'Unable to load weather forecast. Please try refreshing again.';
+      } else if (state.forecastStatus === 'stale') {
+        statusBanner.className = 'flex items-center justify-between gap-md p-md rounded-md bg-warning-container border border-warning text-on-warning-container';
+        statusIcon.textContent = 'schedule';
+        statusText.textContent = 'Forecast data is outdated (last updated 3 hours ago). Refresh for latest conditions.';
+      } else {
+        statusBanner.className = 'hidden';
+      }
+
+      const hasForecast = state.forecastData && state.forecastStatus !== 'offline' && state.forecastStatus !== 'error';
+      if (hasForecast) {
+        currentBody.classList.remove('hidden');
+        hourlyWrapper.classList.remove('hidden');
+        const f = state.forecastData;
+        document.getElementById('forecast-updated').textContent = f.updatedAt;
+        document.getElementById('forecast-current-icon').textContent = f.icon;
+        document.getElementById('forecast-current-temp').textContent = formatTemp(f.currentTempF, prefs.unit);
+        document.getElementById('forecast-current-cond').textContent = f.condition;
+        document.getElementById('forecast-rain-chance').textContent = `${f.rainChance}%`;
+        document.getElementById('forecast-temp-range').textContent = `${formatTemp(f.minTempF, prefs.unit, false)} / ${formatTemp(f.maxTempF, prefs.unit)}`;
+        document.getElementById('forecast-next-rain').textContent = f.nextRainText;
+
+        // Render 24h hourly cards
+        const scrollEl = document.getElementById('hourly-forecast-scroll');
+        scrollEl.innerHTML = f.hourly.map(h => {
+          const rainLikely = h.pop >= 50;
+          const cardCls = rainLikely
+            ? 'shrink-0 w-24 p-sm rounded-md bg-rain-container border border-rain text-on-rain-container flex flex-col items-center gap-xs text-center'
+            : h.isNight
+              ? 'shrink-0 w-24 p-sm rounded-md bg-night-container border border-outline-variant text-on-night-container flex flex-col items-center gap-xs text-center'
+              : 'shrink-0 w-24 p-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface flex flex-col items-center gap-xs text-center';
+          const iconColor = rainLikely ? 'text-rain' : h.isNight ? 'text-night' : 'text-secondary';
+          return `
+            <div class="${cardCls}">
+              <span class="font-label text-label-md tabular-nums">${h.label}</span>
+              <span class="material-symbols-outlined text-[22px] ${iconColor}" aria-hidden="true">${h.icon}</span>
+              <span class="font-headline text-title-md tabular-nums">${formatTemp(h.tempF, prefs.unit, false)}</span>
+              <span class="font-label text-label-md tabular-nums">${h.pop}% rain</span>
+            </div>
+          `;
+        }).join('');
+
+        // Render 24h timeline bar (Green: favourable, Amber: uncertain, Blue: likely rain, Indigo: night)
+        const barEl = document.getElementById('timeline-24h-bar');
+        barEl.innerHTML = f.hourly.map(h => {
+          let bg = 'bg-primary';
+          if (h.pop >= 50) bg = 'bg-rain';
+          else if (h.isNight) bg = 'bg-night';
+          else if (h.pop >= 25) bg = 'bg-secondary-container';
+          return `<div class="${bg} h-full" title="${h.label}: ${h.cond} (${h.pop}% rain)"></div>`;
+        }).join('');
+
+        // Best drying window summary
+        const bestEl = document.getElementById('best-window-text');
+        if (state.forecastScenario === 'caution') {
+          bestEl.textContent = '12:00 PM – 4:00 PM · Est. 4 hrs (before evening rain)';
+        } else if (state.forecastScenario === 'not_recommended') {
+          bestEl.textContent = 'Tomorrow 7:00 AM – 11:00 AM · Est. 4 hrs';
+        } else {
+          bestEl.textContent = '12:00 PM – 5:00 PM · Est. 5 hrs';
+        }
+      } else {
+        currentBody.classList.add('hidden');
+        hourlyWrapper.classList.add('hidden');
+        document.getElementById('forecast-updated').textContent = 'Unavailable';
+        document.getElementById('best-window-text').textContent = 'Window unavailable without forecast data';
+      }
+
+      // Smart Drying Assistant (Physical Rain Sensor ALWAYS takes priority)
+      const box = document.getElementById('assistant-icon-box');
+      const icon = document.getElementById('assistant-icon');
+      const badge = document.getElementById('assistant-badge');
+      const msg = document.getElementById('assistant-message');
+
+      const isLive = state.connection === 'connected';
+      if (isLive && state.isRaining) {
+        box.className = 'w-12 h-12 rounded-md bg-rain-container text-rain flex items-center justify-center shrink-0';
+        icon.textContent = 'rainy';
+        badge.className = 'px-sm py-xs rounded-full bg-rain text-on-rain font-label text-label-md';
+        badge.textContent = 'Rain Detected';
+        msg.textContent = "It's currently raining. Keep your clothes protected.";
+      } else if (isLive && !state.isBright) {
+        box.className = 'w-12 h-12 rounded-md bg-night-container text-night flex items-center justify-center shrink-0';
+        icon.textContent = 'nights_stay';
+        badge.className = 'px-sm py-xs rounded-full bg-night text-on-night font-label text-label-md';
+        badge.textContent = 'Wait Until Morning';
+        msg.textContent = "Insufficient daylight outside. Wait until morning to hang clothes.";
+      } else if (!hasForecast) {
+        box.className = 'w-12 h-12 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0';
+        icon.textContent = 'sensors';
+        badge.className = 'px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-md';
+        badge.textContent = 'Forecast Unavailable';
+        msg.textContent = isLive
+          ? 'Outdoor sensors read bright and dry, but forecast data is unavailable.'
+          : 'Both live sensor data and forecast are currently unavailable.';
+      } else if (state.forecastScenario === 'not_recommended') {
+        box.className = 'w-12 h-12 rounded-md bg-rain-container text-rain flex items-center justify-center shrink-0';
+        icon.textContent = 'umbrella';
+        badge.className = 'px-sm py-xs rounded-full bg-rain-container text-on-rain-container font-label text-label-md';
+        badge.textContent = 'Not Recommended';
+        msg.textContent = 'Rain is likely soon. Avoid hanging clothes outside.';
+      } else if (state.forecastScenario === 'caution') {
+        box.className = 'w-12 h-12 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0';
+        icon.textContent = 'schedule';
+        badge.className = 'px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        badge.textContent = 'Dry with Caution';
+        msg.textContent = 'Rain is expected this evening. Consider drying your clothes earlier.';
+      } else if (state.forecastData && state.forecastData.rainChance >= 20) {
+        box.className = 'w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0';
+        icon.textContent = 'partly_cloudy_day';
+        badge.className = 'px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+        badge.textContent = 'Good for Drying';
+        msg.textContent = 'You have a suitable drying window until 4 PM.';
+      } else {
+        box.className = 'w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0';
+        icon.textContent = 'wb_sunny';
+        badge.className = 'px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+        badge.textContent = 'Excellent for Drying';
+        msg.textContent = "It's a great day to dry your clothes.";
+      }
+    }
+
+    function loadForecast(scenario) {
+      state.forecastScenario = scenario;
+      if (scenario === 'offline') {
+        state.forecastStatus = 'offline';
+        renderForecastAndAssistant();
+        return;
+      }
+      if (scenario === 'error') {
+        state.forecastStatus = 'error';
+        renderForecastAndAssistant();
+        return;
+      }
+      state.forecastStatus = 'loading';
+      renderForecastAndAssistant();
+      const prefs = getSavedPrefs();
+      WeatherService.fetchForecast(prefs.location, scenario)
+        .then(data => {
+          state.forecastData = data;
+          state.forecastStatus = data.isStale ? 'stale' : 'ready';
+          renderForecastAndAssistant();
+        })
+        .catch(() => {
+          state.forecastStatus = 'error';
+          renderForecastAndAssistant();
+        });
+    }
+
+    function setForecastScenario(scenario) {
+      loadForecast(scenario);
+    }
+
+    function refreshForecast() {
+      loadForecast(state.forecastScenario === 'offline' || state.forecastScenario === 'error' || state.forecastScenario === 'stale' ? 'excellent' : state.forecastScenario);
+    }
+
+    function renderAll() {
+      const isLive = state.connection === 'connected';
+      const rainAlert = document.getElementById('rain-alert-banner');
+      const connBanner = document.getElementById('connection-warning-banner');
+      const connPill = document.getElementById('connection-pill');
+      const connIcon = document.getElementById('connection-icon');
+      const connLabel = document.getElementById('connection-label');
+
+      // Connection UI
+      if (state.connection === 'connected') {
+        connPill.className = 'inline-flex items-center gap-sm self-start sm:self-auto px-md py-sm rounded-full bg-success-container text-on-success-container border border-outline-variant';
+        connIcon.textContent = 'wifi';
+        connLabel.textContent = 'Connected';
+        connBanner.classList.add('hidden');
+        connBanner.classList.remove('flex');
+      } else if (state.connection === 'connecting') {
+        connPill.className = 'inline-flex items-center gap-sm self-start sm:self-auto px-md py-sm rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant';
+        connIcon.textContent = 'sync';
+        connLabel.textContent = 'Connecting...';
+        connBanner.classList.remove('hidden');
+        connBanner.classList.add('flex');
+        document.getElementById('connection-warning-title').textContent = 'Connecting to SunDry';
+        document.getElementById('connection-warning-desc').textContent = 'Waiting for live sensor updates from your patio unit.';
+      } else if (state.connection === 'stale') {
+        connPill.className = 'inline-flex items-center gap-sm self-start sm:self-auto px-md py-sm rounded-full bg-warning-container text-on-warning-container border border-outline-variant';
+        connIcon.textContent = 'schedule';
+        connLabel.textContent = 'Stale data';
+        connBanner.classList.remove('hidden');
+        connBanner.classList.add('flex');
+        document.getElementById('connection-warning-title').textContent = 'Sensor data is outdated';
+        document.getElementById('connection-warning-desc').textContent = 'Last update received 18 minutes ago. Live readings are paused until the device checks in.';
+      } else {
+        connPill.className = 'inline-flex items-center gap-sm self-start sm:self-auto px-md py-sm rounded-full bg-error-container text-on-error-container border border-outline-variant';
+        connIcon.textContent = 'wifi_off';
+        connLabel.textContent = 'Disconnected';
+        connBanner.classList.remove('hidden');
+        connBanner.classList.add('flex');
+        document.getElementById('connection-warning-title').textContent = 'Device disconnected';
+        document.getElementById('connection-warning-desc').textContent = 'Cannot reach your SunDry unit. Sensor readings are unavailable and remote controls are paused.';
+      }
+
+      // Rain Alert (exclusively depends on physical rain detection when live)
+      if (isLive && state.isRaining) {
+        rainAlert.classList.remove('hidden');
+        rainAlert.classList.add('flex');
+      } else {
+        rainAlert.classList.add('hidden');
+        rainAlert.classList.remove('flex');
+      }
+
+      // Sensor cards
+      const rainStatusEl = document.getElementById('rain-sensor-status');
+      const rainFreshEl = document.getElementById('rain-sensor-freshness');
+      const rainBox = document.getElementById('rain-icon-box');
+      const rainIcon = document.getElementById('rain-sensor-icon');
+
+      const dayStatusEl = document.getElementById('daylight-sensor-status');
+      const dayFreshEl = document.getElementById('daylight-sensor-freshness');
+      const dayBox = document.getElementById('daylight-icon-box');
+      const dayIcon = document.getElementById('daylight-sensor-icon');
+
+      const suitCard = document.getElementById('suitability-card');
+      const suitIcon = document.getElementById('suitability-icon');
+      const suitText = document.getElementById('suitability-text');
+
+      if (!isLive) {
+        rainStatusEl.textContent = 'Unavailable';
+        rainFreshEl.textContent = state.connection === 'stale' ? 'Stale (18m)' : 'Offline';
+        rainBox.className = 'w-12 h-12 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0';
+        rainIcon.textContent = 'help_outline';
+
+        dayStatusEl.textContent = 'Unavailable';
+        dayFreshEl.textContent = state.connection === 'stale' ? 'Stale (18m)' : 'Offline';
+        dayBox.className = 'w-12 h-12 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0';
+        dayIcon.textContent = 'help_outline';
+
+        suitCard.className = 'p-md lg:p-lg rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-md';
+        suitIcon.className = 'material-symbols-outlined text-on-surface-variant text-[24px] shrink-0';
+        suitIcon.textContent = 'cloud_off';
+        suitText.className = 'font-headline text-title-lg text-on-surface';
+        suitText.textContent = 'Drying suitability unavailable without live sensor data.';
+      } else {
+        rainFreshEl.textContent = 'Live';
+        dayFreshEl.textContent = 'Live';
+
+        if (state.isRaining) {
+          rainStatusEl.textContent = 'Rain detected';
+          rainBox.className = 'w-12 h-12 rounded-md bg-rain-container text-rain flex items-center justify-center shrink-0';
+          rainIcon.textContent = 'rainy';
+        } else {
+          rainStatusEl.textContent = 'No rain';
+          rainBox.className = 'w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0';
+          rainIcon.textContent = 'water_drop';
+        }
+
+        if (state.isBright) {
+          dayStatusEl.textContent = 'Bright outside';
+          dayBox.className = 'w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0';
+          dayIcon.textContent = 'light_mode';
+        } else {
+          dayStatusEl.textContent = 'Dark outside';
+          dayBox.className = 'w-12 h-12 rounded-md bg-night-container text-night flex items-center justify-center shrink-0';
+          dayIcon.textContent = 'dark_mode';
+        }
+
+        if (state.isBright && !state.isRaining) {
+          suitCard.className = 'p-md lg:p-lg rounded-lg bg-primary-container border border-outline-variant flex items-center justify-between gap-md';
+          suitIcon.className = 'material-symbols-outlined text-on-primary-container text-[24px] shrink-0';
+          suitIcon.textContent = 'wb_sunny';
+          suitText.className = 'font-headline text-title-lg text-on-primary-container';
+          suitText.textContent = 'Perfect conditions for drying.';
+        } else if (!state.isBright && !state.isRaining) {
+          suitCard.className = 'p-md lg:p-lg rounded-lg bg-night-container border border-night text-on-night-container flex items-center justify-between gap-md';
+          suitIcon.className = 'material-symbols-outlined text-night text-[24px] shrink-0';
+          suitIcon.textContent = 'nights_stay';
+          suitText.className = 'font-headline text-title-lg text-on-night-container';
+          suitText.textContent = 'Insufficient daylight.';
+        } else if (state.isBright && state.isRaining) {
+          suitCard.className = 'p-md lg:p-lg rounded-lg bg-rain-container border border-rain text-on-rain-container flex items-center justify-between gap-md';
+          suitIcon.className = 'material-symbols-outlined text-rain text-[24px] shrink-0';
+          suitIcon.textContent = 'rainy';
+          suitText.className = 'font-headline text-title-lg text-on-rain-container';
+          suitText.textContent = 'Rain detected outside.';
+        } else {
+          suitCard.className = 'p-md lg:p-lg rounded-lg bg-rain-container border border-rain text-on-rain-container flex items-center justify-between gap-md';
+          suitIcon.className = 'material-symbols-outlined text-rain text-[24px] shrink-0';
+          suitIcon.textContent = 'thunderstorm';
+          suitText.className = 'font-headline text-title-lg text-on-rain-container';
+          suitText.textContent = 'Rain and darkness detected.';
+        }
+      }
+
+      if (state.mode === 'automatic' && isLive) {
+        state.lineStatus = (state.isBright && !state.isRaining) ? 'Open' : 'Protected';
+      }
+
+      const heroImg = document.getElementById('hero-illustration');
+      const statusTitle = document.getElementById('clothesline-status-title');
+      const statusDesc = document.getElementById('clothesline-status-desc');
+      const statusBadge = document.getElementById('status-badge');
+
+      statusTitle.textContent = state.lineStatus;
+      if (state.lineStatus === 'Open') {
+        heroImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrC1J1U0RvuYHQ1eqSPGw_FQFdA5jNI3261YtZCWb7ldhlaOB56aqwc6D9Jd2jafF1WbEdM4at_c86TCMohqfaO2rmmew08c6j11ORkJBrp8kPvG9IVoTRicBWu81O4WnK3Mwxl0eTpBluni8ymYGWht6jhNqrqU9DTGTYkxR3d4Yh9fT7EJvxocVgAFDg3hjTEBt5e-H2QOFubvP7EUSC2L-jXutiAw4RUmqxVp427pJ626tUgd4De0kP8';
+        heroImg.alt = 'Retractable clothesline extended in warm sunlight';
+        statusBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+        statusDesc.textContent = state.mode === 'automatic'
+          ? 'Extended outdoors in full sunlight. Automatic mode will retract the line if rain or darkness is detected.'
+          : 'Extended outdoors under Manual control. Automatic sensor retraction is currently paused.';
+      } else if (state.lineStatus === 'Protected') {
+        heroImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrC4LQmtxUnQ1wmPKJFLyNrL0oCGFK6EPXnVy2ImEAbegPtnlo7JZwByqMPhDvroaZY35ZiA2HgkO46WEECi4NemSfwMnY46ZSlvufJDYZWgX_SloZDBVbGRs7IEzok1stEsTM3LNiqk0JRNQgb3v7AD4wg6vQUwNhW58R7pZSexRkKa-RnMY-F-WrGn_RvrZfg6oO7DRhCQh1a9Ho_LZCfkeG1y21D8XekPk_aRgKFJNfz-kqToBlA95YxkwGJZ';
+        heroImg.alt = 'Retractable clothesline tucked inside its protective shelter';
+        statusBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-rain-container text-on-rain-container font-label text-label-md';
+        statusDesc.textContent = state.isRaining
+          ? 'Safely tucked under its protective shelter while rain is falling outside.'
+          : 'Safely tucked under its protective shelter.';
+      } else {
+        statusBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md';
+        statusDesc.textContent = 'Moving clothesline into position...';
+      }
+
+      const autoBtn = document.getElementById('mode-auto-btn');
+      const manualBtn = document.getElementById('mode-manual-btn');
+      const openBtn = document.getElementById('btn-open-line');
+      const protectBtn = document.getElementById('btn-protect-line');
+      const hint = document.getElementById('manual-disabled-hint');
+      const heroMode = document.getElementById('hero-mode-label');
+
+      heroMode.textContent = state.mode === 'automatic' ? 'Automatic' : 'Manual';
+      if (state.mode === 'automatic') {
+        autoBtn.setAttribute('aria-selected', 'true');
+        autoBtn.className = 'px-md py-sm min-h-[40px] rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        manualBtn.setAttribute('aria-selected', 'false');
+        manualBtn.className = 'px-md py-sm min-h-[40px] rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        openBtn.disabled = true;
+        protectBtn.disabled = true;
+        hint.textContent = 'Manual controls are disabled while Automatic mode is active. Switch to Manual mode to override sensor operation.';
+      } else {
+        manualBtn.setAttribute('aria-selected', 'true');
+        manualBtn.className = 'px-md py-sm min-h-[40px] rounded-DEFAULT bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        autoBtn.setAttribute('aria-selected', 'false');
+        autoBtn.className = 'px-md py-sm min-h-[40px] rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        openBtn.disabled = !isLive;
+        protectBtn.disabled = !isLive;
+        hint.textContent = isLive
+          ? 'Manual mode is active. You can independently open or protect the clothesline.'
+          : 'Controls are unavailable while the device is offline.';
+      }
+
+      renderForecastAndAssistant();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      renderAll();
+    }
+
+    function setEnvironment(isRaining, isBright) {
+      state.isRaining = isRaining;
+      state.isBright = isBright;
+      state.connection = 'connected';
+      renderAll();
+    }
+
+    function setConnection(conn) {
+      state.connection = conn;
+      renderAll();
+    }
+
+    function handleManualAction(action) {
+      if (action === 'open' && state.isRaining) {
+        const modal = document.getElementById('rain-confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        return;
+      }
+      executeCommand(action);
+    }
+
+    function closeRainModal() {
+      const modal = document.getElementById('rain-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmOpenInRain() {
+      closeRainModal();
+      executeCommand('open');
+    }
+
+    function executeCommand(action) {
+      const fb = document.getElementById('command-feedback');
+      const fbIcon = document.getElementById('command-feedback-icon');
+      const fbText = document.getElementById('command-feedback-text');
+      fb.classList.remove('hidden');
+      fb.classList.add('flex');
+      fb.className = 'flex items-center gap-sm px-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface';
+      fbIcon.textContent = 'sync';
+      fbText.textContent = action === 'open' ? 'Opening clothesline...' : 'Moving clothes to protective shelter...';
+      state.lineStatus = action === 'open' ? 'Opening' : 'Closing';
+      renderAll();
+
+      setTimeout(() => {
+        if (state.connection !== 'connected') {
+          fb.className = 'flex items-center gap-sm px-md py-sm rounded-md bg-error-container border border-error text-on-error-container';
+          fbIcon.textContent = 'error';
+          fbText.textContent = 'Command failed. Check device connection and try again.';
+          return;
+        }
+        state.lineStatus = action === 'open' ? 'Open' : 'Protected';
+        fb.className = 'flex items-center gap-sm px-md py-sm rounded-md bg-success-container border border-success text-on-success-container';
+        fbIcon.textContent = 'check_circle';
+        fbText.textContent = action === 'open' ? 'Clothesline opened.' : 'Clothes moved to protected shelter.';
+        renderAll();
+      }, 600);
+    }
+
+    renderAll();
+    loadForecast('excellent');
+  </script>
+
+
+</body></html>
