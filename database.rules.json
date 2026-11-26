@@ -1,18 +1,18 @@
 {
   "rules": {
     "smart_clothesline": {
-      ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+      ".read": true,
 
       "control": {
-        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".read": true,
 
         "mode": {
-          ".write": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1') && newData.exists() && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now",
+          ".write": "auth != null && auth.uid !== 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now",
           ".validate": "newData.isString() && (newData.val() === 'AUTO' || newData.val() === 'MANUAL')"
         },
 
         "command": {
-          ".write": "auth != null && newData.exists() && (((auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1') && (newData.val() === 'OPEN' || newData.val() === 'CLOSE') && root.child('smart_clothesline/control/mode').val() === 'MANUAL' && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now) || (auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.val() === 'NONE'))",
+          ".write": "auth != null && newData.exists() && ((auth.uid !== 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && (newData.val() === 'OPEN' || newData.val() === 'CLOSE') && root.child('smart_clothesline/control/mode').val() === 'MANUAL' && root.child('smart_clothesline/device/lastSeen').isNumber() && root.child('smart_clothesline/device/lastSeen').val() > (now - 20000) && root.child('smart_clothesline/device/lastSeen').val() <= now) || (auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.val() === 'NONE'))",
           ".validate": "newData.isString() && (newData.val() === 'OPEN' || newData.val() === 'CLOSE' || newData.val() === 'NONE')"
         },
 
@@ -22,7 +22,7 @@
       },
 
       "sensor": {
-        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".read": true,
         ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['value', 'rainDetected', 'isDaylight'])",
 
         "value": {
@@ -41,7 +41,7 @@
       },
 
       "servo": {
-        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".read": true,
         ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['position', 'status'])",
 
         "position": {
@@ -57,7 +57,7 @@
       },
 
       "device": {
-        ".read": "auth != null && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1' || auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2')",
+        ".read": true,
         ".write": "auth != null && auth.uid === 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2' && newData.exists() && newData.hasChildren(['firmwareVersion', 'lastSeen'])",
 
         "firmwareVersion": {

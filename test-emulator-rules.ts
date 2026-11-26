@@ -1,36 +1,33 @@
 /**
- * Firebase Realtime Database Official Emulator Security Test Suite (Phase 4 Final UIDs)
+ * Firebase Realtime Database Official Emulator Security Test Suite
+ * Public Prototype Access Model (Phase 4 Simplified)
  *
  * Runs against the actual Google Firebase Realtime Database Emulator (Java 21 runtime).
  *
- * Configured with user's actual UIDs:
- * - TRUSTED_LAPTOP_UID = 'PASTE_LAPTOP_UID_HERE'
- * - DEVICE_UID = 'PASTE_ESP32_UID_HERE'
- * - Mobile UID requirement REMOVED for now (to be authorized post-deployment).
- *
  * Verifies:
- * 1. Unauthenticated requests are completely blocked from read, write, and delete.
- * 2. Unapproved anonymous visitors are completely blocked from read, write, and delete.
- * 3. Approved Laptop Browser (PASTE_LAPTOP_UID_HERE):
- *    - Telemetry read allowed.
- *    - Mode changes (AUTO, MANUAL) require fresh heartbeat (< 20s).
+ * 1. Public Read Access: Unauthenticated clients can read /smart_clothesline.
+ * 2. Unauthenticated Write Protection: Writes without authentication strictly rejected (401).
+ * 3. Anonymous Web Visitors (any laptop, mobile phone, or incognito tab without pre-approval):
+ *    - Can toggle mode (AUTO / MANUAL) with fresh hardware heartbeat (< 20s).
  *    - Mode changes rejected when heartbeat is stale (> 20s) or in future.
- *    - Invalid mode strings rejected.
- *    - Hardware movement commands require MANUAL mode (rejected in AUTO).
- *    - Hardware movement commands require fresh heartbeat (< 20s).
- *    - Command 'NONE' forbidden to owner (device only).
- *    - Sensor, servo, and device writes forbidden to owner.
- *    - Deletion of fields or subtrees completely forbidden.
- * 4. Unregistered Mobile / Secondary Devices:
- *    - Confirms all read/write operations rejected (401) until explicitly authorized.
- * 5. ESP32 Hardware Device (PASTE_ESP32_UID_HERE):
+ *    - Mode changes rejected with invalid strings or non-string values.
+ *    - Can issue OPEN / CLOSE commands in MANUAL mode with fresh heartbeat (< 20s).
+ *    - Movement commands rejected in AUTO mode.
+ *    - Movement commands rejected when heartbeat is stale (> 20s) or in future.
+ *    - Invalid movement commands rejected.
+ *    - Command 'NONE' forbidden to web visitors (ESP32 only).
+ *    - Telemetry write protection: web visitors CANNOT write to sensor, servo, or device paths.
+ *    - Deletion protection: web visitors CANNOT delete fields or subtrees.
+ * 4. Multi-Device Compatibility:
+ *    - Multiple random anonymous identities (laptop, phone, incognito) operate seamlessly without manual whitelist approval.
+ * 5. ESP32 Hardware Device (sslZkQtF0Cb8IA8Hgx5PhGWdkeG2):
  *    - Reset command to 'NONE' allowed upon execution.
  *    - Generating commands ('OPEN', 'CLOSE') forbidden.
  *    - Changing operating mode forbidden.
  *    - Sensor, servo, and device telemetry writes allowed.
- *    - Exact ESP32 V2.4 combined PATCH payload with Firebase server-generated timestamp { ".sv": "timestamp" } verified.
+ *    - Exact ESP32 V2.4 combined PATCH payload with server timestamp succeeds.
  *    - Future heartbeat timestamps strictly rejected.
- *    - Strict servo position range (95..180 degrees) enforced (rejects 94, 90, 181).
+ *    - Strict servo position range (95..180 degrees) enforced.
  *    - Strict sensor range (0..4095) enforced.
  *    - Unknown fields rejected by $other.
  *    - Deletion of fields or subtrees completely forbidden.
@@ -44,12 +41,12 @@ const EMULATOR_PORT = 9125;
 const EMULATOR_URL = `http://127.0.0.1:${EMULATOR_PORT}`;
 const NAMESPACE = 'smart-clothesline-a3c1b';
 
-const TRUSTED_LAPTOP_UID = '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3';
-const TRUSTED_SECOND_PROFILE_UID = 'b3mczVeNdjYrZt0yLFm8uIFzP8p1';
-const PREVIOUS_LAPTOP_UID = '15f4hxocYMUOLPYQvVatEKbGQ0v1';
 const DEVICE_UID = 'sslZkQtF0Cb8IA8Hgx5PhGWdkeG2';
-const UNAPPROVED_MOBILE_UID = 'unapproved_mobile_uid_awaiting_deployment';
-const UNAPPROVED_VISITOR_UID = 'unapproved_visitor_anonymous_999';
+
+// Arbitrary anonymous identities (simulating random visitors, phones, incognito tabs)
+const ANON_LAPTOP_VISITOR = 'anon_laptop_visitor_random_101';
+const ANON_MOBILE_PHONE_VISITOR = 'anon_mobile_phone_safari_202';
+const ANON_INCOGNITO_TAB_VISITOR = 'anon_incognito_tab_browser_303';
 
 function makeJwt(uid: string | null): string | null {
   if (!uid) return null;
@@ -105,8 +102,8 @@ async function dbRequest(
 }
 
 async function runTestSuite() {
-  console.log('=== SUNDRY PHASE 4 FIREBASE REALTIME DATABASE EMULATOR TEST SUITE ===');
-  console.log(`Configured UIDs:\n  - TRUSTED_LAPTOP_UID: ${TRUSTED_LAPTOP_UID}\n  - DEVICE_UID:         ${DEVICE_UID}\n  - Mobile UID:         REMOVED FOR NOW (unregistered)\n`);
+  console.log('=== SUNDRY PUBLIC PROTOTYPE FIREBASE EMULATOR SECURITY TEST SUITE ===');
+  console.log('Access Model: Public Read + Anonymous Control + Dedicated ESP32 Telemetry\n');
   console.log('Spawning official Firebase Database Emulator with Java 21 runtime...\n');
 
   const javaExe = 'C:\\Users\\nishu\\.jre\\jdk-21.0.13.1+2-jre\\bin\\java.exe';
@@ -151,7 +148,7 @@ async function runTestSuite() {
     // 1. Read and install database.rules.json directly into emulator
     const rulesSource = readFileSync(join(process.cwd(), 'database.rules.json'), 'utf-8');
 
-    // Verify no placeholders remain in database.rules.json
+    // Verify no placeholders remain
     const placeholderRegex = /PASTE_[A-Z_]+|<[A-Z_]+>|\[INSERT/g;
     const foundPlaceholders = rulesSource.match(placeholderRegex);
     assert(
@@ -185,14 +182,19 @@ async function runTestSuite() {
     }, null, true);
 
     // ========================================================================
-    console.log('--- 1. Unauthenticated Client Access Tests (auth == null) ---');
+    console.log('--- 1. Public Read & Unauthenticated Write Protection ---');
     // ========================================================================
+    // Public read allows web dashboard to load immediately for anyone
     let res = await dbRequest('GET', '/smart_clothesline', undefined, null);
-    assert(res.status === 401, 'Unauthenticated GET /smart_clothesline rejected (401)');
+    assert(res.status === 200, 'Public unauthenticated GET /smart_clothesline SUCCEEDS (200)');
 
     res = await dbRequest('GET', '/smart_clothesline/sensor', undefined, null);
-    assert(res.status === 401, 'Unauthenticated GET /smart_clothesline/sensor rejected (401)');
+    assert(res.status === 200 && res.data.value === 2048, 'Public unauthenticated GET /sensor SUCCEEDS (200)');
 
+    res = await dbRequest('GET', '/smart_clothesline/device', undefined, null);
+    assert(res.status === 200 && res.data.firmwareVersion === '2.4', 'Public unauthenticated GET /device SUCCEEDS (200)');
+
+    // Unauthenticated writes strictly blocked (must have anonymous auth session)
     res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', null);
     assert(res.status === 401, 'Unauthenticated PUT command = OPEN rejected (401)');
 
@@ -206,165 +208,122 @@ async function runTestSuite() {
     assert(res.status === 401, 'Unauthenticated DELETE command rejected (401)');
 
     // ========================================================================
-    console.log('\n--- 2. Unapproved Anonymous Visitor Tests (unapproved UID) ---');
+    console.log('\n--- 2. Anonymous Web Visitor Control & Heartbeat Validation ---');
     // ========================================================================
-    res = await dbRequest('GET', '/smart_clothesline', undefined, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor GET /smart_clothesline rejected (401)');
-
-    res = await dbRequest('GET', '/smart_clothesline/sensor', undefined, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor GET sensor rejected (401)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor PUT command = OPEN rejected (401)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor PUT mode = AUTO rejected (401)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/sensor', { value: 100, rainDetected: false, isDaylight: true }, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor PUT sensor object rejected (401)');
-
-    res = await dbRequest('DELETE', '/smart_clothesline/device', undefined, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved anonymous visitor DELETE device rejected (401)');
-
-    // ========================================================================
-    console.log(`\n--- 3. Approved Laptop Browser Tests (${TRUSTED_LAPTOP_UID}) ---`);
-    // ========================================================================
-    res = await dbRequest('GET', '/smart_clothesline', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 200 && res.data.control.mode === 'MANUAL', 'Approved laptop browser CAN read /smart_clothesline (200)');
-
-    res = await dbRequest('GET', '/smart_clothesline/sensor', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 200 && res.data.value === 2048, 'Approved laptop browser CAN read sensor telemetry (200)');
-
-    // 3a. Mode changes with fresh heartbeat (< 20s)
+    // 2a. Mode changes with fresh heartbeat (< 20s)
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true); // Fresh heartbeat
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', TRUSTED_LAPTOP_UID);
-    assert(res.status === 200, 'Approved laptop browser CAN write control/mode = "AUTO" with fresh heartbeat (200)');
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', ANON_LAPTOP_VISITOR);
+    assert(res.status === 200, 'Anonymous visitor CAN write control/mode = "AUTO" with fresh heartbeat (200)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', TRUSTED_LAPTOP_UID);
-    assert(res.status === 200, 'Approved laptop browser CAN write control/mode = "MANUAL" with fresh heartbeat (200)');
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', ANON_LAPTOP_VISITOR);
+    assert(res.status === 200, 'Anonymous visitor CAN write control/mode = "MANUAL" with fresh heartbeat (200)');
 
-    // 3b. Mode changes with stale heartbeat (> 20s, e.g. 25s ago) MUST BE REJECTED
+    // 2b. Mode changes with stale heartbeat (> 20s) rejected
     const staleHeartbeat25s = Date.now() - 25000;
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', staleHeartbeat25s, null, true);
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Mode change REJECTED when heartbeat age > 20s (401)');
 
-    // 3c. Mode changes with future heartbeat MUST BE REJECTED
+    // 2c. Mode changes with future heartbeat rejected
     const futureHeartbeat = Date.now() + 60000;
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', futureHeartbeat, null, true);
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Mode change REJECTED when heartbeat timestamp is in future (401)');
 
     // Restore fresh heartbeat
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true);
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'INVALID_OVERRIDE', TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT write invalid mode string (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'INVALID_OVERRIDE', ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT write invalid mode string (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 999, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT write numeric mode (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 999, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT write numeric mode (401)');
 
-    // 3d. Movement command in AUTO mode must be rejected
-    await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', TRUSTED_LAPTOP_UID);
-    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true); // Ensure fresh heartbeat
+    // 2d. Movement command in AUTO mode must be rejected
+    await dbRequest('PUT', '/smart_clothesline/control/mode', 'AUTO', ANON_LAPTOP_VISITOR);
+    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true);
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Command "OPEN" rejected when system is in AUTO mode (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'CLOSE', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'CLOSE', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Command "CLOSE" rejected when system is in AUTO mode (401)');
 
-    // 3e. Movement command in MANUAL mode with fresh heartbeat (< 20s) must be accepted
-    await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', TRUSTED_LAPTOP_UID);
-    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true); // Fresh heartbeat
+    // 2e. Movement command in MANUAL mode with fresh heartbeat (< 20s) must be accepted
+    await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', ANON_LAPTOP_VISITOR);
+    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true);
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', ANON_LAPTOP_VISITOR);
     assert(res.status === 200, 'Command "OPEN" accepted in MANUAL mode with fresh heartbeat < 20s (200)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'CLOSE', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'CLOSE', ANON_LAPTOP_VISITOR);
     assert(res.status === 200, 'Command "CLOSE" accepted in MANUAL mode with fresh heartbeat < 20s (200)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'NONE', TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Command "NONE" rejected for owner (Device only) (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'NONE', ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Command "NONE" rejected for web visitor (Device only) (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'UNKNOWN_MOVE', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'UNKNOWN_MOVE', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Invalid command "UNKNOWN_MOVE" rejected (401)');
 
-    // 3f. Movement command in MANUAL mode with stale heartbeat (> 20s, e.g. 25s ago) must be rejected
+    // 2f. Movement command with stale heartbeat rejected
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now() - 25000, null, true);
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Movement command REJECTED when heartbeat age > 20s (401)');
 
-    // 3g. Movement command with future heartbeat must be rejected
+    // 2g. Movement command with future heartbeat rejected
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now() + 60000, null, true);
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Movement command REJECTED when heartbeat is in future (401)');
 
     // Restore fresh heartbeat
     await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true);
 
-    // 3h. Telemetry overwrite protection (Owner CANNOT write to hardware paths)
-    res = await dbRequest('PUT', '/smart_clothesline/sensor/rainDetected', true, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT write sensor data (Device only) (401)');
+    // 2h. Telemetry overwrite protection (Web visitors CANNOT write hardware data)
+    res = await dbRequest('PUT', '/smart_clothesline/sensor/rainDetected', true, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT write sensor data (Device only) (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/servo/position', 95, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT write servo position (Device only) (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/servo/position', 95, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT write servo position (Device only) (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/device/firmwareVersion', '3.0', TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT write device telemetry (Device only) (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/device/firmwareVersion', '3.0', ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT write device telemetry (Device only) (401)');
 
-    // 3i. Deletion protection for Approved Browser
-    res = await dbRequest('DELETE', '/smart_clothesline/control/mode', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT delete control/mode (401)');
+    // 2i. Deletion protection for Anonymous Visitor
+    res = await dbRequest('DELETE', '/smart_clothesline/control/mode', undefined, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT delete control/mode (401)');
 
-    res = await dbRequest('DELETE', '/smart_clothesline/control/command', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT delete control/command (401)');
+    res = await dbRequest('DELETE', '/smart_clothesline/control/command', undefined, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT delete control/command (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', null, TRUSTED_LAPTOP_UID);
+    res = await dbRequest('PUT', '/smart_clothesline/control/mode', null, ANON_LAPTOP_VISITOR);
     assert(res.status === 401, 'Null write to control/mode rejected by newData.exists() (401)');
 
-    res = await dbRequest('DELETE', '/smart_clothesline/control', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT delete control subtree (401)');
+    res = await dbRequest('DELETE', '/smart_clothesline/control', undefined, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT delete control subtree (401)');
 
-    res = await dbRequest('DELETE', '/smart_clothesline', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved laptop browser CANNOT delete root smart_clothesline (401)');
-
-    // ========================================================================
-    console.log(`\n--- 3j. Second Trusted Chrome Browser Profile Tests (${TRUSTED_SECOND_PROFILE_UID}) ---`);
-    // ========================================================================
-    res = await dbRequest('GET', '/smart_clothesline', undefined, TRUSTED_SECOND_PROFILE_UID);
-    assert(res.status === 200, 'Second Chrome profile CAN read /smart_clothesline (200)');
-
-    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true); // Fresh heartbeat
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', TRUSTED_SECOND_PROFILE_UID);
-    assert(res.status === 200, 'Second Chrome profile CAN write control/mode = "MANUAL" (200)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', TRUSTED_SECOND_PROFILE_UID);
-    assert(res.status === 200, 'Second Chrome profile CAN write control/command = "OPEN" (200)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/sensor/rainDetected', false, TRUSTED_SECOND_PROFILE_UID);
-    assert(res.status === 401, 'Second Chrome profile CANNOT write sensor data (Device only) (401)');
+    res = await dbRequest('DELETE', '/smart_clothesline', undefined, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Anonymous visitor CANNOT delete root smart_clothesline (401)');
 
     // ========================================================================
-    console.log('\n--- 4. Unregistered Mobile Device Tests (Removed for Now) ---');
+    console.log('\n--- 3. Multi-Device Compatibility (No Manual Whitelist Needed) ---');
     // ========================================================================
-    res = await dbRequest('GET', '/smart_clothesline', undefined, UNAPPROVED_MOBILE_UID);
-    assert(res.status === 401, 'Unregistered mobile device CANNOT read /smart_clothesline (401)');
+    // Phone Visitor
+    await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now(), null, true);
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', ANON_MOBILE_PHONE_VISITOR);
+    assert(res.status === 200, 'Mobile phone visitor operates clothesline without manual UID approval (200)');
 
-    res = await dbRequest('GET', '/smart_clothesline/sensor', undefined, UNAPPROVED_MOBILE_UID);
-    assert(res.status === 401, 'Unregistered mobile device CANNOT read sensor data (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/sensor/rainDetected', true, ANON_MOBILE_PHONE_VISITOR);
+    assert(res.status === 401, 'Mobile phone visitor CANNOT tamper with sensor data (401)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/mode', 'MANUAL', UNAPPROVED_MOBILE_UID);
-    assert(res.status === 401, 'Unregistered mobile device CANNOT change control/mode (401)');
+    // Incognito Tab Visitor
+    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'CLOSE', ANON_INCOGNITO_TAB_VISITOR);
+    assert(res.status === 200, 'Incognito tab visitor operates clothesline without manual UID approval (200)');
 
-    res = await dbRequest('PUT', '/smart_clothesline/control/command', 'OPEN', UNAPPROVED_MOBILE_UID);
-    assert(res.status === 401, 'Unregistered mobile device CANNOT issue commands (401)');
-
-    res = await dbRequest('PUT', '/smart_clothesline/sensor/rainDetected', false, UNAPPROVED_MOBILE_UID);
-    assert(res.status === 401, 'Unregistered mobile device CANNOT write sensor data (401)');
+    res = await dbRequest('PUT', '/smart_clothesline/device/lastSeen', Date.now() + 5000, ANON_INCOGNITO_TAB_VISITOR);
+    assert(res.status === 401, 'Incognito tab visitor CANNOT tamper with heartbeat (401)');
 
     // ========================================================================
-    console.log(`\n--- 5. ESP32 Hardware Device Tests (${DEVICE_UID}) ---`);
+    console.log(`\n--- 4. ESP32 Hardware Device Tests (${DEVICE_UID}) ---`);
     // ========================================================================
     res = await dbRequest('GET', '/smart_clothesline', undefined, DEVICE_UID);
     assert(res.status === 200, 'ESP32 device CAN read /smart_clothesline (200)');
@@ -384,7 +343,7 @@ async function runTestSuite() {
     assert(res.status === 401, 'ESP32 device CANNOT change control/mode (Owner only) (401)');
 
     // ========================================================================
-    console.log('\n--- 6. Exact ESP32 V2.4 Combined PATCH Payload with Server Timestamp ---');
+    console.log('\n--- 5. Exact ESP32 V2.4 Combined PATCH Payload with Server Timestamp ---');
     // ========================================================================
     const combinedEsp32Patch = {
       sensor: {
@@ -420,24 +379,19 @@ async function runTestSuite() {
     const futureTimestampPatch = {
       device: {
         firmwareVersion: '2.4',
-        lastSeen: Date.now() + 60000, // 60s in future
+        lastSeen: Date.now() + 60000,
       },
     };
     res = await dbRequest('PATCH', '/smart_clothesline', futureTimestampPatch, DEVICE_UID);
     assert(res.status === 401, 'PATCH with future heartbeat timestamp REJECTED by newData.val() <= now (401)');
 
-    // Combined PATCH from Approved Browser trying to write hardware data must be rejected
-    res = await dbRequest('PATCH', '/smart_clothesline', combinedEsp32Patch, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Combined PATCH from approved browser rejected (Device only) (401)');
-
-    // Combined PATCH from Unapproved Visitor must be rejected
-    res = await dbRequest('PATCH', '/smart_clothesline', combinedEsp32Patch, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Combined PATCH from unapproved visitor rejected (401)');
+    // Combined PATCH from anonymous web visitor must be rejected
+    res = await dbRequest('PATCH', '/smart_clothesline', combinedEsp32Patch, ANON_LAPTOP_VISITOR);
+    assert(res.status === 401, 'Combined PATCH from anonymous visitor rejected (Device only) (401)');
 
     // ========================================================================
-    console.log('\n--- 7. Correct Servo Position Range Tests (95..180 degrees) ---');
+    console.log('\n--- 6. Correct Servo Position Range Tests (95..180 degrees) ---');
     // ========================================================================
-    // Valid positions
     res = await dbRequest('PUT', '/smart_clothesline/servo/position', 95, DEVICE_UID);
     assert(res.status === 200, 'Servo position 95° (minimum protected angle) ACCEPTED (200)');
 
@@ -461,7 +415,7 @@ async function runTestSuite() {
     assert(res.status === 401, 'Rejects invalid servo status string (401)');
 
     // ========================================================================
-    console.log('\n--- 8. Sensor Bounds & Deletion Protection ---');
+    console.log('\n--- 7. Sensor Bounds & Deletion Protection ---');
     // ========================================================================
     res = await dbRequest('PUT', '/smart_clothesline/sensor/value', 5000, DEVICE_UID);
     assert(res.status === 401, 'Rejects sensor/value > 4095 (401)');
@@ -488,7 +442,7 @@ async function runTestSuite() {
     assert(res.status === 401, 'ESP32 CANNOT delete sensor subtree (401)');
 
     // Partial payload missing required child (deletion by omission)
-    const partialSensorPayload = { value: 1024, rainDetected: true }; // Missing isDaylight
+    const partialSensorPayload = { value: 1024, rainDetected: true };
     res = await dbRequest('PUT', '/smart_clothesline/sensor', partialSensorPayload, DEVICE_UID);
     assert(res.status === 401, 'Rejects sensor payload missing required child isDaylight (401)');
 

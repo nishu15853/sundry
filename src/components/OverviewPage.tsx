@@ -329,11 +329,7 @@ export function OverviewPage() {
           role="alert"
           icon="lock"
           title="Firebase Permission Denied"
-          description={
-            currentBrowserUid
-              ? `The Firebase Realtime Database rejected read/write requests at /${permissionDeniedPath || 'smart_clothesline'}. Your authenticated browser UID is: ${currentBrowserUid}. Ensure this UID is authorized in database.rules.json.`
-              : `The Firebase Realtime Database rejected read/write requests at /${permissionDeniedPath || 'smart_clothesline'}. Authentication is initializing or unapproved. Ensure your browser UID is authorized in database.rules.json.`
-          }
+          description={`The Firebase Realtime Database rejected read/write requests at /${permissionDeniedPath || 'smart_clothesline'}. Please verify that the latest database rules are published in your Firebase Console.`}
           action={
             <Button
               variant="secondary"
