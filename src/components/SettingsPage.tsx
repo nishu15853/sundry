@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSunDry } from '../context/SunDryContext';
+import { notificationService, NotificationState } from '../services/notificationService';
 import { searchCities } from '../services/weatherService';
 import { ThemePreference, WeatherLocation } from '../types/sundry';
 import {
@@ -86,6 +87,39 @@ export function SettingsPage() {
   const [locationDenied, setLocationDenied] = useState(false);
   const [locationErrorMsg, setLocationErrorMsg] = useState('');
   const [helpOpen, setHelpOpen] = useState(false);
+
+  // Phase 5: Firebase Cloud Messaging Notification State
+  const [fcmState, setFcmState] = useState<NotificationState>(notificationService.getState());
+  const [fcmSuccessMsg, setFcmSuccessMsg] = useState<string>('');
+
+  useEffect(() => {
+    const unsub = notificationService.subscribe((state) => {
+      setFcmState(state);
+    });
+    return unsub;
+  }, []);
+
+  const handleEnableFcm = async () => {
+    setFcmSuccessMsg('');
+    const ok = await notificationService.enableNotifications();
+    if (ok) {
+      setFcmSuccessMsg('Background rain notifications enabled! You will be alerted when rain is detected.');
+      setTimeout(() => setFcmSuccessMsg(''), 6000);
+    }
+  };
+
+  const handleDisableFcm = async () => {
+    setFcmSuccessMsg('');
+    const ok = await notificationService.disableNotifications();
+    if (ok) {
+      setFcmSuccessMsg('Push notifications have been disabled.');
+      setTimeout(() => setFcmSuccessMsg(''), 5000);
+    }
+  };
+
+  const handleTestFcm = async () => {
+    await notificationService.sendTestNotification();
+  };
 
   const searchAbortRef = useRef<AbortController | null>(null);
 
@@ -315,9 +349,27 @@ export function SettingsPage() {
                 <h2 className="font-headline text-section-title text-on-surface">Notifications</h2>
               </div>
               <StatusIndicator
-                icon={settings.rainAlerts ? 'notifications_active' : 'notifications_off'}
-                label={settings.rainAlerts ? 'Active' : 'Disabled'}
-                tone={settings.rainAlerts ? 'success' : 'neutral'}
+                icon={
+                  fcmState.isSubscribed
+                    ? 'notifications_active'
+                    : fcmState.permission === 'denied'
+                    ? 'notifications_off'
+                    : 'notifications_paused'
+                }
+                label={
+                  fcmState.isSubscribed
+                    ? 'Push Active'
+                    : fcmState.permission === 'denied'
+                    ? 'Blocked'
+                    : 'Not Enabled'
+                }
+                tone={
+                  fcmState.isSubscribed
+                    ? 'success'
+                    : fcmState.permission === 'denied'
+                    ? 'error'
+                    : 'neutral'
+                }
               />
             </div>
 
@@ -335,16 +387,102 @@ export function SettingsPage() {
                 onToggle={() => updateSetting('rainAlerts', !settings.rainAlerts)}
               />
             </div>
-          </div>
 
-          {/* Background Notifications Note */}
-          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-1">
-            <span className="text-[13px] font-semibold text-on-surface">
-              Background push notifications
-            </span>
-            <span className="text-[13px] text-on-surface-variant">
-              In-app rain banners are actively monitored while the application is open. Background mobile push notifications will be introduced in an upcoming release.
-            </span>
+            {/* Background Rain Push Notifications (FCM) */}
+            <div className="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[14px] font-semibold text-on-surface flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
+                    cloud_sync
+                  </span>
+                  Background Rain Notifications
+                </span>
+                <span className="text-[12px] font-medium px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">
+                  {fcmState.permission === 'granted'
+                    ? 'Permission: Granted'
+                    : fcmState.permission === 'denied'
+                    ? 'Permission: Blocked'
+                    : 'Permission: Not Prompted'}
+                </span>
+              </div>
+
+              <p className="text-[13px] text-on-surface-variant leading-relaxed">
+                Get notified when your clothesline detects rainfall, even when SunDry isn&apos;t open.
+              </p>
+
+              {/* Status & Feedback Messages */}
+              {fcmSuccessMsg && (
+                <div className="text-[13px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 p-2.5 rounded-lg font-medium flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px]">check_circle</span>
+                  {fcmSuccessMsg}
+                </div>
+              )}
+
+              {fcmState.error && (
+                <div className="text-[13px] text-red-600 dark:text-red-400 bg-red-500/10 p-2.5 rounded-lg font-medium flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px]">error</span>
+                  {fcmState.error}
+                </div>
+              )}
+
+              {/* Guidance if permission blocked */}
+              {fcmState.permission === 'denied' && (
+                <div className="text-[12px] text-on-surface-variant bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-lg flex flex-col gap-1">
+                  <span className="font-semibold text-amber-600 dark:text-amber-400">
+                    Notifications blocked in browser
+                  </span>
+                  <span>
+                    To enable: Click the tune/padlock icon in your browser URL address bar, find Notifications, set to &quot;Allow&quot;, then refresh this page.
+                  </span>
+                </div>
+              )}
+
+              {/* Insecure context warning (if applicable) */}
+              {!fcmState.supported && (
+                <div className="text-[12px] text-on-surface-variant bg-surface-container p-2.5 rounded-lg">
+                  Background notifications require a supported browser (Chrome, Edge, Firefox, Android) and HTTPS or localhost.
+                </div>
+              )}
+
+              {/* Actions */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {!fcmState.isSubscribed ? (
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    icon="notifications"
+                    disabled={fcmState.loading || fcmState.permission === 'denied'}
+                    onClick={handleEnableFcm}
+                  >
+                    {fcmState.loading ? 'Enabling...' : 'Enable Rain Notifications'}
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    icon="notifications_off"
+                    disabled={fcmState.loading}
+                    onClick={handleDisableFcm}
+                  >
+                    {fcmState.loading ? 'Disabling...' : 'Disable Notifications'}
+                  </Button>
+                )}
+
+                {fcmState.permission === 'granted' && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    icon="play_arrow"
+                    onClick={handleTestFcm}
+                  >
+                    Send Test Alert
+                  </Button>
+                )}
+              </div>
+            </div>
           </div>
         </SurfaceCard>
 
