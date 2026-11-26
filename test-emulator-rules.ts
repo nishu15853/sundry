@@ -132,7 +132,7 @@ async function runTestSuite() {
   try {
     // Wait for emulator readiness
     let ready = false;
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 60; i++) {
       await new Promise((r) => setTimeout(r, 400));
       try {
         const check = await fetch(`${EMULATOR_URL}/.json?ns=${NAMESPACE}`);
@@ -144,7 +144,7 @@ async function runTestSuite() {
     }
 
     if (!ready) {
-      throw new Error('Emulator failed to become ready within 12 seconds');
+      throw new Error('Emulator failed to become ready within 24 seconds');
     }
     console.log(`[Emulator] Online and listening on ${EMULATOR_URL}.\n`);
 
@@ -491,75 +491,6 @@ async function runTestSuite() {
     const partialSensorPayload = { value: 1024, rainDetected: true }; // Missing isDaylight
     res = await dbRequest('PUT', '/smart_clothesline/sensor', partialSensorPayload, DEVICE_UID);
     assert(res.status === 401, 'Rejects sensor payload missing required child isDaylight (401)');
-
-    // ========================================================================
-    console.log('\n--- 9. FCM Tokens & Notification Events Security Rules (Phase 5) ---');
-    // ========================================================================
-    const validFcmTokenPayload = {
-      token: 'fcm_valid_browser_token_abc123456789',
-      enabled: true,
-    };
-
-    // 9a. Approved browser can write and read its own tokens
-    res = await dbRequest(
-      'PUT',
-      `/fcm_tokens/${TRUSTED_LAPTOP_UID}/tok_browser_1`,
-      validFcmTokenPayload,
-      TRUSTED_LAPTOP_UID
-    );
-    assert(res.status === 200, 'Approved browser CAN register its own FCM token in /fcm_tokens (200)');
-
-    res = await dbRequest('GET', `/fcm_tokens/${TRUSTED_LAPTOP_UID}`, undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 200, 'Approved browser CAN read its own FCM tokens (200)');
-
-    // 9b. Second approved profile can write its own tokens
-    res = await dbRequest(
-      'PUT',
-      `/fcm_tokens/${TRUSTED_SECOND_PROFILE_UID}/tok_browser_2`,
-      validFcmTokenPayload,
-      TRUSTED_SECOND_PROFILE_UID
-    );
-    assert(res.status === 200, 'Second approved browser profile CAN register its own FCM token (200)');
-
-    // 9c. Cross-user token tampering strictly rejected
-    res = await dbRequest(
-      'PUT',
-      `/fcm_tokens/${TRUSTED_SECOND_PROFILE_UID}/tok_malicious`,
-      validFcmTokenPayload,
-      TRUSTED_LAPTOP_UID
-    );
-    assert(res.status === 401, 'Approved browser CANNOT write to another user\'s token path (401)');
-
-    res = await dbRequest('GET', `/fcm_tokens/${TRUSTED_SECOND_PROFILE_UID}`, undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Approved browser CANNOT read another user\'s tokens (401)');
-
-    // 9d. Unapproved visitor rejected from FCM tokens
-    res = await dbRequest(
-      'PUT',
-      `/fcm_tokens/${UNAPPROVED_VISITOR_UID}/tok_visitor`,
-      validFcmTokenPayload,
-      UNAPPROVED_VISITOR_UID
-    );
-    assert(res.status === 401, 'Unapproved anonymous visitor CANNOT register FCM tokens (401)');
-
-    res = await dbRequest('GET', '/fcm_tokens', undefined, UNAPPROVED_VISITOR_UID);
-    assert(res.status === 401, 'Unapproved visitor CANNOT read /fcm_tokens tree (401)');
-
-    // 9e. ESP32 hardware device rejected from FCM tokens
-    res = await dbRequest(
-      'PUT',
-      `/fcm_tokens/${DEVICE_UID}/tok_esp32`,
-      validFcmTokenPayload,
-      DEVICE_UID
-    );
-    assert(res.status === 401, 'ESP32 device CANNOT write to /fcm_tokens (401)');
-
-    // 9f. Notification events path completely protected from all client writes
-    res = await dbRequest('PUT', '/notification_events/lastRainAlert', { fake: true }, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Client CANNOT write to /notification_events (Server/Admin only) (401)');
-
-    res = await dbRequest('GET', '/notification_events', undefined, TRUSTED_LAPTOP_UID);
-    assert(res.status === 401, 'Client CANNOT read /notification_events (Server/Admin only) (401)');
 
     console.log('\n============================================================');
     console.log(`REAL EMULATOR TESTS COMPLETED: ${passedTests + failedTests}`);

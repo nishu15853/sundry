@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+build/
+
+# Testing & Debug logs
+coverage/
+*.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Environment files & Secrets
+.env*
+!.env.example
+*.local
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

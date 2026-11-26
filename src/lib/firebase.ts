@@ -10,7 +10,6 @@ import {
   User,
   Unsubscribe,
 } from 'firebase/auth';
-import { getMessaging, isSupported, Messaging } from 'firebase/messaging';
 
 const DEFAULT_DATABASE_URL =
   'https://smart-clothesline-a3c1b-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -50,37 +49,6 @@ export const database: Database = getDatabase(firebaseApp, databaseURL);
 
 // Initialize Firebase Auth (if API key available or initialized)
 export const auth: Auth | null = apiKey ? getAuth(firebaseApp) : null;
-
-// Firebase Cloud Messaging VAPID Web Push Key
-export const firebaseVapidKey = env.VITE_FIREBASE_VAPID_KEY || '';
-
-let messagingInstancePromise: Promise<Messaging | null> | null = null;
-
-/**
- * Initializes and retrieves the Firebase Messaging instance safely.
- * Checks whether the current runtime environment supports Service Workers and Push API.
- */
-export async function getFirebaseMessaging(): Promise<Messaging | null> {
-  if (typeof window === 'undefined') return null;
-
-  if (messagingInstancePromise) return messagingInstancePromise;
-
-  messagingInstancePromise = (async () => {
-    try {
-      const supported = await isSupported();
-      if (!supported) {
-        console.warn('[SunDry FCM] Firebase Cloud Messaging is not supported in this browser environment.');
-        return null;
-      }
-      return getMessaging(firebaseApp);
-    } catch (err) {
-      console.warn('[SunDry FCM] Error initializing messaging:', err);
-      return null;
-    }
-  })();
-
-  return messagingInstancePromise;
-}
 
 // Expose helper to get browser UID synchronously if already loaded
 export function getCurrentBrowserUid(): string | null {
@@ -173,7 +141,7 @@ export function onSunDryAuthStateChanged(callback: (user: User | null) => void):
   return onAuthStateChanged(auth, callback);
 }
 
-// Firebase Database Paths used by ESP32 SunDry V2.3 and FCM
+// Firebase Database Paths used by ESP32 SunDry V2.3
 export const DB_PATHS = {
   ROOT: 'smart_clothesline',
   SENSOR: 'smart_clothesline/sensor',
@@ -184,8 +152,6 @@ export const DB_PATHS = {
   DEVICE: 'smart_clothesline/device',
   INFO_CONNECTED: '.info/connected',
   INFO_SERVER_TIME_OFFSET: '.info/serverTimeOffset',
-  FCM_TOKENS: 'fcm_tokens',
-  NOTIFICATION_EVENTS: 'notification_events',
 } as const;
 
 // Typed Database Payload Schemas matching ESP32 firmware

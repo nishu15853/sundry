@@ -77,22 +77,6 @@
       }
     },
 
-    "fcm_tokens": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1')",
-        ".write": "auth != null && auth.uid === $uid && (auth.uid === '5gvj1Zj4CaMWS2wo7wriMr3ZXGE3' || auth.uid === 'b3mczVeNdjYrZt0yLFm8uIFzP8p1' || auth.uid === '15f4hxocYMUOLPYQvVatEKbGQ0v1')",
-
-        "$tokenId": {
-          ".validate": "newData.hasChildren(['token', 'enabled']) && newData.child('token').isString() && newData.child('token').val().length > 10 && newData.child('enabled').isBoolean()"
-        }
-      }
-    },
-
-    "notification_events": {
-      ".read": false,
-      ".write": false
-    },
-
     "$other": {
       ".read": false,
       ".write": false
