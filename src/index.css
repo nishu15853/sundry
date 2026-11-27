@@ -2,11 +2,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --sd-forest-green: #245C46;
-  --sd-sunlight-yellow: #F4C95D;
-  --sd-soft-off-white: #F7F8F3;
+  --sd-forest-green: #285B43;
+  --sd-sunlight-yellow: #F5D477;
+  --sd-soft-off-white: #F8F7F0;
 
-  --sd-primary: #245C46;
+  --sd-primary: #285B43;
   --sd-on-primary: #FFFFFF;
   --sd-primary-container: #E5F1EB;
   --sd-on-primary-container: #144734;
@@ -59,7 +59,7 @@
 
 .dark {
   --sd-forest-green: #4DA882;
-  --sd-sunlight-yellow: #F4C95D;
+  --sd-sunlight-yellow: #F5D477;
   --sd-soft-off-white: #101512;
 
   --sd-primary: #4DA882;

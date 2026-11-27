@@ -7,15 +7,26 @@
  * Live sensor and device status must strictly reflect real-time hardware status.
  */
 
-const CACHE_NAME = 'sundry-shell-v1';
+const CACHE_NAME = 'sundry-shell-v2';
 
 const STATIC_SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/icons/icon.svg',
+  '/sundry-logo.png',
+  '/sundry-logo-dark.png',
+  '/sundry-symbol.png',
+  '/favicon.ico',
+  '/favicon-16x16.png',
+  '/favicon-32x32.png',
+  '/apple-touch-icon.png',
+  '/icons/icon-192x192.png',
+  '/icons/icon-512x512.png',
+  '/icons/maskable-icon-512x512.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/icons/icon-maskable-512.png',
+  '/icons/icon.svg',
 ];
 
 // URLs that must NEVER be cached (live telemetry, authentication, live weather APIs)

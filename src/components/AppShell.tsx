@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSunDry } from '../context/SunDryContext';
 import { NavTab } from '../types/sundry';
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo, BrandHeaderLogo } from './BrandLogo';
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: string }> = [
   { id: 'overview', label: 'Overview', icon: 'home' },
@@ -55,17 +55,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className="flex items-center gap-3.5 text-left rounded-xl p-1 -m-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            aria-label="SunDry Home"
+            className="flex items-center text-left rounded-xl p-1 -m-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity hover:opacity-90"
           >
-            <BrandLogo size={40} />
-            <div className="flex flex-col">
-              <span className="font-headline text-[20px] leading-tight font-extrabold tracking-tight text-primary">
-                SunDry
-              </span>
-              <span className="text-[12px] font-medium text-on-surface-variant">
-                Smart Automatic Clothesline
-              </span>
-            </div>
+            <BrandHeaderLogo />
           </button>
 
           {/* Primary Navigation (3 destinations) */}
@@ -164,17 +157,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setActiveTab('overview')}
-              className="flex items-center gap-2.5 cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              aria-label="SunDry Home"
+              className="flex items-center cursor-pointer rounded-xl p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity hover:opacity-90"
             >
-              <BrandLogo size={32} />
-              <div className="flex flex-col text-left">
-                <span className="font-headline text-[18px] leading-tight font-extrabold text-primary">
-                  SunDry
-                </span>
-                <span className="text-[11px] font-medium text-on-surface-variant">
-                  Smart Automatic Clothesline
-                </span>
-              </div>
+              <BrandHeaderLogo />
             </button>
 
             <span

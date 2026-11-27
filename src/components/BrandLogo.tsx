@@ -10,40 +10,37 @@ export const SUNDRY_ILLUSTRATIONS = {
 
 export type IllustrationVariant = keyof typeof SUNDRY_ILLUSTRATIONS;
 
-export function BrandLogo({ size = 40 }: { size?: 32 | 40 }) {
+export function BrandLogo({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg
+    <img
+      src="/sundry-symbol.png"
+      alt="SunDry eco symbol"
       width={size}
       height={size}
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="44" height="44" rx="13" fill="#245C46" />
-      <circle cx="30" cy="14" r="5.2" fill="#F4C95D" />
-      <path
-        d="M30 5.5V7.2M30 20.8V22.5M38.5 14H36.8M23.2 14H21.5M36 8L34.8 9.2M25.2 18.8L24 20M36 20L34.8 18.8M25.2 9.2L24 8"
-        stroke="#F4C95D"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+      className={`shrink-0 object-contain rounded-xl select-none ${className}`}
+      loading="eager"
+    />
+  );
+}
+
+export function BrandHeaderLogo({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center shrink-0 ${className}`}>
+      {/* Light theme logo */}
+      <img
+        src="/sundry-logo.png"
+        alt="SunDry – Smart Automatic Clothesline"
+        className="h-9 sm:h-10 lg:h-11 w-auto max-w-[200px] sm:max-w-[220px] object-contain dark:hidden select-none"
+        loading="eager"
       />
-      <path
-        d="M9 28C15.5 30.8 28.5 30.8 35 28"
-        stroke="#F7F8F3"
-        strokeWidth="2.1"
-        strokeLinecap="round"
+      {/* Dark theme logo */}
+      <img
+        src="/sundry-logo-dark.png"
+        alt="SunDry – Smart Automatic Clothesline"
+        className="h-9 sm:h-10 lg:h-11 w-auto max-w-[200px] sm:max-w-[220px] object-contain hidden dark:block select-none"
+        loading="eager"
       />
-      <path
-        d="M10.5 22.5V34M33.5 22.5V34"
-        stroke="#F7F8F3"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-      />
-      <rect x="15" y="29.3" width="5.8" height="7" rx="1.4" fill="#E5F1EB" />
-      <rect x="22.8" y="29.3" width="5.8" height="5.6" rx="1.4" fill="#F4C95D" fillOpacity="0.88" />
-    </svg>
+    </div>
   );
 }
 
